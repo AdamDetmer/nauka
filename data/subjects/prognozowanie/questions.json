@@ -1,0 +1,1828 @@
+{
+ "subject": "prognozowanie",
+ "generated": "tools/build_prognozowanie.py",
+ "questions": [
+  {
+   "id": "e-w1-rmse-dopuszczalnosc",
+   "lecture": "wyklad-01",
+   "topic": "RMSE, dopuszczalność prognozy",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22 · Kol. 2 2019/20"
+   },
+   "text": "Stosując metody proste oszacowano prognozę pewnej wielkości **Y** w roku 2009 i na podstawie prognoz wygasłych uzyskano średni kwadratowy błąd prognozy *ex-post*. W wyniku obliczeń otrzymaliśmy: $y^*_{2009} = 24{,}1$ oraz $RMSE_{2009} = 0{,}996$, $T = 13$, $t_{KR} = t(0{,}05;11) = 2{,}201$.",
+   "options": [
+    "Uzyskana prognoza jest dopuszczalna dla 4% progu dopuszczalnego błędu.",
+    "Uzyskana prognoza może odchylać się od wartości, którą będzie można obserwować w 2009 roku **średnio** o 0,996 jednostki",
+    "Uzyskana prognoza może odchylać się od wartości, którą będzie można obserwować w 2009 roku **maksymalnie** o 0,996 jednostki",
+    "Prognozy odchylały się od wartości rzeczywistych średnio o 2,201."
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Względny błąd: $\\eta = \\frac{RMSE}{y^*} = \\frac{0{,}996}{24{,}1} \\approx 4{,}13\\% > 4\\%$ → **niedopuszczalna** przy progu 4%.\nRMSE to **średnie** (przeciętne) odchylenie, nie maksymalne. $t_{KR}=2{,}201$ to wartość krytyczna, a nie błąd – pułapka.",
+   "note": "Klucz nie był widoczny na zrzucie – odpowiedź ustalona merytorycznie.",
+   "points": 1
+  },
+  {
+   "id": "v-w1-miary",
+   "lecture": "wyklad-01",
+   "topic": "RMSE, MAE, MAPE, Theil",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Dla prognoz wygasłych (rzeczywistość $Y_t$, prognoza $Y^*_t$) policz miary błędu ex post. Wyniki z dokładnością do 3 miejsc.\n\n| t | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| $Y_t$ | 120 | 126 | 131 | 128 | 135 | 140 |\n| $Y^*_t$ | 118 | 124 | 133 | 131 | 132 | 138 |",
+   "answers": [
+    {
+     "label": "RMSE",
+     "value": 2.380476
+    },
+    {
+     "label": "MAE",
+     "value": 2.333333
+    },
+    {
+     "label": "MAPE [%]",
+     "value": 1.795872
+    },
+    {
+     "label": "Współczynnik Theila $I$ (pierwiastek)",
+     "value": 0.018289
+    }
+   ],
+   "explanation": "Błędy $q_t = Y_t - Y^*_t$: 2, 2, -2, -3, 3, 2.\n- RMSE $= \\sqrt{\\frac{1}{6}\\sum q^2} = \\sqrt{34/6} = 2,380$\n- MAE $= \\frac{1}{6}\\sum|q| = 14/6 = 2,333$\n- MAPE $= \\frac{1}{6}\\sum\\left|\\frac{q}{Y}\\right|\\cdot 100\\% = 1,796\\%$\n- $I^2 = \\frac{\\sum q^2}{\\sum Y^2} = 0,000334$, więc $I = 0,018$"
+  },
+  {
+   "id": "v-w1-prognoza-symulacja",
+   "lecture": "wyklad-01",
+   "topic": "Prognoza vs symulacja",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Które z poniższych zdań są **prognozami** w sensie definicji z wykładu (niepewny sąd bezwarunkowy o ściśle określonym momencie w przyszłości)?",
+   "options": [
+    "„Sprzedaż w grudniu 2027 r. wyniesie 120 tys. szt.”",
+    "„Jeżeli NBP obniży stopy o 1 pkt proc., kredyty wzrosną o 8%.”",
+    "„Kiedyś PKB na osobę w Polsce przekroczy 50 tys. euro.”",
+    "„Inflacja CPI w czerwcu 2027 r. wyniesie 3,1%.”",
+    "„Jutro dwa razy dwa będzie cztery.”"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "explanation": "Prognoza musi być **bezwarunkowa**, mieć **determinantę czasową** i nieznaną z góry wartość logiczną. (b) to sąd warunkowy → symulacja; (c) brak daty; (e) wartość logiczna znana z góry.",
+   "points": 1
+  },
+  {
+   "id": "v-w1-theil-dekompozycja",
+   "lecture": "wyklad-01",
+   "topic": "Dekompozycja Theila",
+   "type": "single",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "W dekompozycji współczynnika Theila składnik $I_1^2$ stanowi 70% całego $I^2$. Co jest głównym problemem prognoz?",
+   "options": [
+    "Prognozy są obciążone – systematycznie za wysokie lub za niskie (nieodgadnięta średnia)",
+    "Prognozy nie odwzorowują siły wahań zmiennej (niedostateczna elastyczność)",
+    "Prognozy nie podążają za kierunkiem zmian (niezgodność kierunku)",
+    "Prognozy są idealne"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "$I_1^2$ – obciążoność (różnica średnich $\\bar Y - \\bar Y^*$), $I_2^2$ – niedostateczna elastyczność ($S_r - S_p$), $I_3^2$ – niezgodność kierunku ($1-r$). Obciążenie można często usunąć, korygując prognozy o średni błąd.",
+   "points": 1
+  },
+  {
+   "id": "v-w1-dm",
+   "lecture": "wyklad-01",
+   "topic": "Test Diebolda–Mariano",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Metoda A ma RMSE = 4,1, metoda B ma RMSE = 4,5. Statystyka testu Diebolda–Mariano wynosi 0,8 (wartość krytyczna 1,96). Wskaż prawdziwe zdania.",
+   "options": [
+    "W próbie metoda A miała mniejsze błędy niż B",
+    "Metoda A jest istotnie statystycznie lepsza od B",
+    "Brak podstaw do stwierdzenia, że metody różnią się dokładnością",
+    "Test DM można stosować tylko do modeli ekonometrycznych"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "explanation": "Niższy RMSE **opisuje próbę**, a test DM sprawdza, czy różnica strat jest **istotna**. $|0{,}8| < 1{,}96$ → brak podstaw do odrzucenia $H_0$ o równej dokładności. DM działa dla dowolnych metod (naiwnej, średniej ruchomej, Holta…).",
+   "points": 1
+  },
+  {
+   "id": "v-w1-wzgledny-dopuszczalnosc",
+   "lecture": "wyklad-01",
+   "topic": "Dopuszczalność prognozy",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Prognoza sprzedaży na przyszły kwartał wynosi $y^* = 250$ tys. zł, a RMSE prognoz wygasłych $S^* = 9{,}5$ tys. zł. Oblicz względny błąd $\\eta$ [%] i oceń, czy prognoza **krótkoterminowa** (próg 5%) jest dopuszczalna.",
+   "answers": [
+    {
+     "label": "$\\eta$ [%]",
+     "value": 3.8
+    }
+   ],
+   "explanation": "$\\eta = \\frac{S^*}{y^*}\\cdot 100\\% = \\frac{9{,}5}{250}\\cdot100\\% = 3{,}8\\% < 5\\%$ → prognoza **dopuszczalna**.",
+   "points": 1
+  },
+  {
+   "id": "e-w2-wykres-sezonowy",
+   "lecture": "wyklad-02",
+   "topic": "Dobór metody prostej",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "text": "Dla szeregu czasowego przedstawionego na wykresie (wartości odczytane z wykresu):\n\n| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| y | 240 | 430 | 100 | 230 | 240 | 430 | 100 | 230 | 245 | 425 | 105 | 235 |\n\nWykres: wyraźna powtarzalność co 4 okresy, stały średni poziom, brak trendu.",
+   "options": [
+    "Powinno stosować się metody proste odzwierciedlające średni poziom zjawiska i (zmienną) tendencję rozwojową",
+    "Powinno stosować się metody proste odzwierciedlające średni poziom zjawiska i sezonowość",
+    "Powinno stosować się metody proste odzwierciedlające wyłącznie odchylenia sezonowe (cykliczne)",
+    "Powinno stosować się metody proste odzwierciedlające tylko średni poziom zjawiska"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Szereg ma **stały poziom** (brak trendu) i **sezonowość o okresie 4** → metoda musi uwzględniać poziom + sezonowość (np. średnia z analogicznych sezonów, tendencja z sezonowością – wzory 8–9 z W2).",
+   "note": "Klucz nie był widoczny – odpowiedź ustalona merytorycznie.",
+   "points": 1
+  },
+  {
+   "id": "e-w2-ma4",
+   "lecture": "wyklad-02",
+   "topic": "Średnia ruchoma, MAE",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "points": 2,
+   "text": "Sprzedaż multimedialnych programów do nauki języka angielskiego (szt.) w pewnej księgarni od stycznia do sierpnia kształtowała się jak poniżej. Stosując model **średniej ruchomej o stałej wygładzania k = 4** postaw prognozę dla września oraz wylicz MAE (Mean Absolute Error) tej prognozy.\n\n| miesiąc | I | II | III | IV | V | VI | VII | VIII |\n|---|---|---|---|---|---|---|---|---|\n| Y | 63 | 64 | 63 | 66 | 63 | 64 | 65 | 62,5 |",
+   "answers": [
+    {
+     "label": "Prognoza na wrzesień $Y^*_{IX}$",
+     "value": 63.625
+    },
+    {
+     "label": "MAE",
+     "value": 1.0
+    }
+   ],
+   "explanation": "Prognozy wygasłe (średnia z 4 poprzednich): V: $(63+64+63+66)/4=64$; VI: 64; VII: 64; VIII: $(66+63+64+65)/4 = 64{,}5$.\nWrzesień: $(63+64+65+62{,}5)/4 = 63{,}625$.\nMAE $= \\frac{|63-64|+|64-64|+|65-64|+|62{,}5-64{,}5|}{4} = \\frac{1+0+1+2}{4} = 1$.",
+   "note": "Klucz nie był widoczny – wynik obliczony."
+  },
+  {
+   "id": "v-w2-naiwne",
+   "lecture": "wyklad-02",
+   "topic": "Metody naiwne z tendencją",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Kwartalne obroty firmy (tys. zł) wynosiły: I kw. 210,0; II kw. 228,5; III kw. 241,0. Wyznacz prognozę na IV kwartał metodą naiwną:\n\n1. z **jednookresową** tendencją (przyrost bezwzględny),\n2. z **przeciętnym przyrostem bezwzględnym** z całego okresu,\n3. z **przeciętnym tempem względnym** (średnia geometryczna).",
+   "answers": [
+    {
+     "label": "1) jednookresowa",
+     "value": 253.5
+    },
+    {
+     "label": "2) przeciętny przyrost",
+     "value": 256.5
+    },
+    {
+     "label": "3) przeciętne tempo",
+     "value": 258.176029
+    }
+   ],
+   "explanation": "1. $241 + (241 - 228{,}5) = 253{,}5$\n2. $\\bar c = \\frac{241-210}{3-1} = 15{,}5$ → $241 + 15{,}5 = 256{,}5$\n3. $\\bar c_{wzgl} = \\sqrt{241/210} - 1 = 0,0713$ → $241\\cdot1,0713 = 258,176$"
+  },
+  {
+   "id": "v-w2-ma-wazona",
+   "lecture": "wyklad-02",
+   "topic": "Średnia ruchoma ważona",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Szereg: 52, 55, 51, 58, 60. Wyznacz prognozę na okres 6 **ważoną średnią ruchomą** z 3 ostatnich obserwacji o wagach 0,5 (najnowsza), 0,3, 0,2.",
+   "answers": [
+    {
+     "label": "$Y^*_6$",
+     "value": 57.6
+    }
+   ],
+   "explanation": "$Y^*_6 = 0{,}5\\cdot60 + 0{,}3\\cdot58 + 0{,}2\\cdot51 = 30 + 17{,}4 + 10{,}2 = 57{,}6$. Najnowsza obserwacja dostaje największą wagę (postulat postarzania informacji).",
+   "points": 1
+  },
+  {
+   "id": "v-w2-sezon-naiwna",
+   "lecture": "wyklad-02",
+   "topic": "Tendencja z sezonowością",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Sprzedaż kwartalna: rok 1: 40, 62, 35, 50; rok 2: 44, 67, 38, 55. Wyznacz prognozę na **I kwartał roku 3** metodą naiwną z sezonowością – wariant: ostatni przyrost między analogicznymi sezonami.",
+   "answers": [
+    {
+     "label": "$Y^*$ (I kw. roku 3)",
+     "value": 48.0
+    }
+   ],
+   "explanation": "$Y^*_{I,3} = Y_{I,2} + (Y_{I,2} - Y_{I,1}) = 44 + (44 - 40) = 48$.",
+   "points": 1
+  },
+  {
+   "id": "v-w2-teoria",
+   "lecture": "wyklad-02",
+   "topic": "Metody naiwne – teoria",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o średniej ruchomej prostej rzędu $k$.",
+   "options": [
+    "Im większe $k$, tym silniej wygładzone są wahania przypadkowe",
+    "Im większe $k$, tym szybciej prognoza reaguje na zmiany poziomu",
+    "Dla szeregu z wyraźnym trendem prognozy z prostej średniej ruchomej są systematycznie opóźnione",
+    "Każda z $k$ ostatnich obserwacji ma taką samą wagę $1/k$"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "Duże $k$ = mocne wygładzanie, ale **wolna** reakcja. Przy trendzie średnia „nie nadąża” (prognozy zaniżone przy trendzie rosnącym). Wagi w średniej prostej są równe.",
+   "points": 1
+  },
+  {
+   "id": "e-w3-brown-prognoza",
+   "lecture": "wyklad-03",
+   "topic": "Model Browna",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20 · Kol. 1 2019/20"
+   },
+   "text": "Wartość (w setkach tys. zł) zawartych umów wypożyczeń samochodów w firmie usługowo-leasingowej w latach 1999–2002 kształtowała się następująco: 30, 33, 35, 37. Postaw prognozę umów na rok 2003, stosując model wygładzania wykładniczego dla $\\alpha = 0{,}6$, przyjmując pierwszą prognozę równą pierwszej obserwacji.",
+   "answers": [
+    {
+     "label": "$y^*_{2003}$",
+     "value": 35.688,
+     "tol": 0.35,
+     "alts": [
+      36.0
+     ]
+    }
+   ],
+   "explanation": "$y^*_{t+1} = \\alpha y_t + (1-\\alpha) y^*_t$, $y^*_1 = y_1 = 30$:\n\n| t | rok | Y | y* |\n|---|---|---|---|\n| 1 | 1999 | 30 | 30 |\n| 2 | 2000 | 33 | 30 |\n| 3 | 2001 | 35 | 31,8 |\n| 4 | 2002 | 37 | 33,72 |\n| 5 | 2003 | – | **35,688** |\n\nW kluczu przyjęto odpowiedź **36 umów** (zaokrąglenie).",
+   "points": 1
+  },
+  {
+   "id": "e-w3-brown-wzgledny",
+   "lecture": "wyklad-03",
+   "topic": "Brown + względna trafność prognoz wygasłych",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Poprawka 2019/20"
+   },
+   "points": 2,
+   "text": "Dane jak wyżej: 30, 33, 35, 37 (lata 1999–2002), $\\alpha = 0{,}6$. Podaj błąd prognozy, stosując **względną trafność prognoz wygasłych**. Przyjmij pierwszą prognozę równą pierwszej obserwacji. Wynik z dokładnością do 3 miejsc po przecinku.",
+   "answers": [
+    {
+     "label": "Błąd względny",
+     "value": 0.090329
+    }
+   ],
+   "explanation": "Względna trafność = średnia z $\\left|\\frac{Y_t - Y^*_t}{Y_t}\\right|$ dla prognoz wygasłych $t = 2..4$ (w $t=1$ prognoza = obserwacja, więc to nie jest prawdziwa prognoza):\n$$\\frac13\\left(\\frac{3}{33} + \\frac{3{,}2}{35} + \\frac{3{,}28}{37}\\right) = 0{,}0903$$\n⚠️ Typowy błąd na kolokwium: wpisanie RMSE (2,739) albo błędu bezwzględnego (2,656) – dawało 0 pkt."
+  },
+  {
+   "id": "e-w3-brown-ksiegarnia",
+   "lecture": "wyklad-03",
+   "topic": "Model Browna",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 (Excel, zad 4)"
+   },
+   "text": "Sprzedaż programów do nauki języka (szt.) od stycznia do września: 64, 63, 64, 65, 63, 64, 65, 62, 62. Postaw prognozę sprzedaży na październik, stosując model wygładzania wykładniczego dla $\\alpha = 0{,}6$ ($y^*_1 = y_1$). Następnie oceń procentową trafność prognozy, wiedząc, że w październiku sprzedano 67 programów.",
+   "answers": [
+    {
+     "label": "$y^*_X$",
+     "value": 62.405801
+    },
+    {
+     "label": "Błąd względny realizacji [%]",
+     "value": 6.857013
+    }
+   ],
+   "explanation": "Rekurencja Browna krok po kroku: 64,000, 64,000, 63,400, 63,760, 64,504, 63,602, 63,841, 64,536, 63,015, 62,406. Trafność: $|67 - 62,406|/67 = 6,86\\%$.",
+   "note": "Arkusz z pliku Excela do kolokwium – klucz nieznany, wynik obliczony.",
+   "points": 1
+  },
+  {
+   "id": "e-w3-holt",
+   "lecture": "wyklad-03",
+   "topic": "Model Holta",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 1 2021/22 · Poprawka 2019/20"
+   },
+   "points": 2,
+   "text": "Tabela przedstawia sprzedaż odkurzaczy firmy X w miesiącach 2000–2001 (zaobserwowano tendencję rozwojową). Przy użyciu **modelu Holta** ($\\alpha = 0{,}2$, $\\beta = 0{,}6$) sporządź prognozę sprzedaży na styczeń 2002 dla wartości początkowych $F_1 = Y_1$ oraz $S_1 = 0$. Odpowiedź z dokładnością do 3 miejsc po przecinku.\n\n| miesiąc | I | II | III | IV | V | VI | VII | VIII | IX | X | XI | XII |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2000 | 10,2 | 10,5 | 10,4 | 10,8 | 11 | 10,9 | 11,3 | 11,1 | 11,3 | 11,8 | 11,5 | 12 |\n| 2001 | 11,9 | 12,1 | 12,3 | 12,5 | 12 | 12,9 | 13,2 | 13 | 13,5 | 13,1 | 13,8 | 14 |",
+   "answers": [
+    {
+     "label": "Prognoza na I 2002",
+     "value": 14.05474
+    }
+   ],
+   "explanation": "$F_t = \\alpha Y_t + (1-\\alpha)(F_{t-1} + S_{t-1})$, $S_t = \\beta(F_t - F_{t-1}) + (1-\\beta)S_{t-1}$, prognoza $Y^*_{T+1} = F_T + S_T$.\nNa końcu: $F_{24} = 13,8294$, $S_{24} = 0,2253$ → $Y^* = 14,05474$ (klucz: 14,05474).\nDodatkowo (pkt b arkusza): RMSE prognoz wygasłych $t=2..24$ ≈ 0,288.\n💡 W Excelu: kolumny F, S, Y* i przeciągnięcie formuł – bez pomyłki w kolejności $F$ przed $S$!"
+  },
+  {
+   "id": "v-w3-brown",
+   "lecture": "wyklad-03",
+   "topic": "Model Browna",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Szereg: 40, 39, 42, 38, 39, 41. Wyznacz prognozę na okres 7 modelem Browna z $\\alpha = 0{,}3$, przyjmując $Y^*_1 = Y_1$.",
+   "answers": [
+    {
+     "label": "$Y^*_7$",
+     "value": 39.92977
+    }
+   ],
+   "explanation": "Kolejne prognozy $Y^*_1..Y^*_7$: 40,000; 40,000; 39,700; 40,390; 39,673; 39,471; 39,930.",
+   "points": 1
+  },
+  {
+   "id": "v-w3-holt",
+   "lecture": "wyklad-03",
+   "topic": "Model Holta",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Szereg: 20, 22, 23, 26, 27. Model Holta z $\\alpha = 0{,}5$, $\\beta = 0{,}4$, $F_1 = Y_1$, $S_1 = 0$. Podaj $F_5$, $S_5$ oraz prognozę na okres 6 i 7.",
+   "answers": [
+    {
+     "label": "$F_5$",
+     "value": 26.398
+    },
+    {
+     "label": "$S_5$",
+     "value": 1.5768
+    },
+    {
+     "label": "$Y^*_6$",
+     "value": 27.9748
+    },
+    {
+     "label": "$Y^*_7$",
+     "value": 29.5516
+    }
+   ],
+   "explanation": "Kolejno $F$: 20,000; 21,000; 22,200; 24,460; 26,398, $S$: 0,000; 0,400; 0,720; 1,336; 1,577. Prognoza na $h$ okresów: $Y^*_{T+h} = F_T + h\\cdot S_T$."
+  },
+  {
+   "id": "v-w3-alfa",
+   "lecture": "wyklad-03",
+   "topic": "Współczynnik wygładzania",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o współczynniku $\\alpha$ w modelu Browna.",
+   "options": [
+    "Duże $\\alpha$ (bliskie 1) oznacza szybką reakcję na ostatnie obserwacje („krótka pamięć”)",
+    "Małe $\\alpha$ silnie wygładza wahania przypadkowe",
+    "Przy $\\alpha = 0{,}6$ trzy ostatnie obserwacje mają łącznie ok. 94% wagi",
+    "Model Browna dobrze prognozuje szereg z wyraźnym trendem",
+    "Prognoza Browna na kilka okresów naprzód jest stała (płaska)"
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explanation": "Wagi: $\\alpha(1-\\alpha)^j$ → dla 0,6: 0,6 + 0,24 + 0,096 = 0,936. Model Browna jest dla szeregów **bez trendu i sezonowości** – przy trendzie nie nadąża (do tego jest Holt).",
+   "points": 1
+  },
+  {
+   "id": "v-w3-winters",
+   "lecture": "wyklad-03",
+   "topic": "Model Wintersa",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Model Wintersa (wersja multiplikatywna) – wskaż prawdziwe zdania.",
+   "options": [
+    "Uwzględnia poziom, trend i sezonowość",
+    "Ma trzy parametry wygładzania ($\\alpha$, $\\beta$, $\\gamma$)",
+    "Wersję multiplikatywną stosujemy, gdy amplituda wahań sezonowych rośnie wraz z poziomem",
+    "Nie wymaga wartości początkowych",
+    "Wskaźniki sezonowe w wersji multiplikatywnej oscylują wokół 0"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Winters = Holt + składnik sezonowy. Multiplikatywne wskaźniki oscylują wokół **1** (addytywne – wokół 0). Wartości początkowe są potrzebne dla poziomu, trendu i wszystkich wskaźników sezonowych.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-depozyty-ln",
+   "lecture": "wyklad-04",
+   "topic": "Trend wykładniczy – linearyzacja",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 2 2019/20 · Kol. 1 2021/22 · Poprawka 2019/20"
+   },
+   "text": "Oszacowano pomocniczy liniowy model ekonometryczny postaci:\n$$\\ln(Y) = \\ln(27{,}3) - 0{,}15\\cdot t$$\ngdzie: Y – wartość depozytów złotowych w mln zł w latach 1990–98, t = 1 dla 1990 i $\\Delta t = 1$. Zaznacz prawdziwe sformułowania:",
+   "options": [
+    "Oryginalny model trendu depozytów złotowych to funkcja logarytmiczna",
+    "Oryginalny model trendu depozytów złotowych to funkcja wykładnicza",
+    "Zgodnie z modelem, wartość depozytów złotowych co roku malała o 15%",
+    "Zgodnie z modelem, w 2017 roku spodziewamy się, że wartość depozytów osiągnie 31,7 mln",
+    "Parametr −0,15 nazywa się stałą stopą wzrostu"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "explanation": "Model oryginalny: $Y = 27{,}3\\cdot e^{-0{,}15t}$ – **wykładniczy**. Parametr przy $t$ to **stała stopa wzrostu**: wzrost $t$ o 1 zmienia $Y$ o ok. $-0{,}15\\cdot100\\% = -15\\%$ (klucz akceptuje 15%; dokładnie $e^{-0{,}15} - 1 = -13{,}9\\%$).\n2017 → $t = 28$: $27{,}3e^{-4{,}2} \\approx 0{,}41$ mln, więc 31,7 mln to fałsz (31,7 to wynik z innego zadania – pułapka).",
+   "points": 1
+  },
+  {
+   "id": "e-w4-potegowy-log",
+   "lecture": "wyklad-04",
+   "topic": "Model potęgowy – elastyczność",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 2 2019/20 · Poprawka 2019/20"
+   },
+   "text": "Oszacowano pomocniczy liniowy model ekonometryczny postaci:\n$$\\log(W) = 1{,}2 + 0{,}13\\cdot\\log(D)$$\ngdzie: W – roczne wydatki na produkt A (w 100 złotych), D – roczny dochód na osobę w tysiącach zł. Zaznacz prawdziwe sformułowania:",
+   "options": [
+    "Zgodnie z modelem, wartość wydatków na produkt rosła o 1,3% przy wzroście dochodów o 10%",
+    "Oryginalny model to funkcja potęgowa",
+    "Przebieg zmienności tego modelu: krzywa **rosnąca, wklęsła** (rośnie coraz wolniej)",
+    "Przebieg zmienności tego modelu: krzywa **malejąca, wypukła** (jak hiperbola opadająca do osi OX)",
+    "Zgodnie z modelem, dla dochodu 20 tys. zł spodziewamy się wydatków na produkt A rzędu 1 460 zł"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "$W = 10^{1{,}2}\\cdot D^{0{,}13}$ – **potęgowa**, parametr 0,13 to **elastyczność**: +1% dochodu → +0,13% wydatków, więc +10% → ok. +1,3%.\n$0 < 0{,}13 < 1$ → funkcja rosnąca i wklęsła.\nDla $D = 20$: $\\log W = 1{,}2 + 0{,}13\\cdot\\log 20 \\approx 1{,}369$ → $W \\approx 23{,}4$ (·100 zł ≈ 2340 zł) → 1460 zł fałsz.\n*(W oryginale opcja b brzmiała „…trendu depozytów złotowych…” – błąd kopiuj-wklej w quizie, mimo to była uznana.)*",
+   "points": 1
+  },
+  {
+   "id": "e-w4-ln-wykladniczy",
+   "lecture": "wyklad-04",
+   "topic": "Linearyzacja – powrót do modelu",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22"
+   },
+   "text": "Dana jest postać modelu pomocniczego po oszacowaniu: $\\ln\\hat Y = 2 + 0{,}1X_1 + 0{,}2X_2$. Modelem oryginalnym jest zatem:",
+   "options": [
+    "model potęgowy o postaci: $\\hat Y = 2\\cdot X_1^{0,1}\\cdot X_2^{0,2}$",
+    "model potęgowy o postaci: $\\hat Y = e^2\\cdot X_1^{0,1}\\cdot X_2^{0,2}$",
+    "model wykładniczy o postaci: $\\hat Y = 2\\cdot e^{0,1X_1+0,2X_2}$",
+    "model wykładniczy o postaci: $\\hat Y = e^{2+0,1X_1+0,2X_2}$",
+    "żaden z powyższych"
+   ],
+   "correct": [
+    3
+   ],
+   "keepOrder": true,
+   "explanation": "Logarytm tylko po lewej stronie ($X$-y bez logarytmu) → model **wykładniczy**. $\\hat Y = e^{2 + 0{,}1X_1 + 0{,}2X_2}$ (równoważnie $e^2\\cdot e^{0{,}1X_1}\\cdot e^{0{,}2X_2}$). Opcja c ma błąd: $2$ zamiast $e^2$.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-log10-potegowy",
+   "lecture": "wyklad-04",
+   "topic": "Linearyzacja – powrót do modelu",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22"
+   },
+   "text": "Dana jest postać modelu pomocniczego po oszacowaniu: $\\log\\hat Y = 3 + 0{,}2\\log X_1 - 0{,}4\\log X_2$. Modelem oryginalnym jest zatem:",
+   "options": [
+    "model potęgowy o postaci: $\\hat Y = 3\\cdot X_1^{0,2}\\cdot X_2^{-0,4}$",
+    "model potęgowy o postaci: $\\hat Y = e^3\\cdot X_1^{0,2}\\cdot X_2^{-0,4}$",
+    "model wykładniczy o postaci: $\\hat Y = 1000\\cdot 10^{0,2X_1-0,4X_2}$",
+    "model wykładniczy o postaci: $\\hat Y = e^{3+0,2X_1-0,4X_2}$",
+    "żaden z powyższych"
+   ],
+   "correct": [
+    4
+   ],
+   "keepOrder": true,
+   "explanation": "Logarytmy po obu stronach → model **potęgowy**. Logarytm **dziesiętny** ($\\log$), więc stała to $10^3 = 1000$: $\\hat Y = 1000\\cdot X_1^{0,2}X_2^{-0,4}$. Takiej opcji nie ma (b ma $e^3$ – pułapka dla log naturalnego) → **żaden z powyższych**.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-cross",
+   "lecture": "wyklad-04",
+   "topic": "MNK z macierzy CROSS",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "text": "W celu oszacowania parametrów strukturalnych modelu liniowego uzupełniono macierz CROSS:\n\n| CROSS | Y | X | const |\n|---|---|---|---|\n| Y | 2454 |  |  |\n| X | 361 | 63 |  |\n| const | 110 | 17 | 5 |\n\nModel ekonometryczny, mogący być podstawą prognozowania, ma zatem postać:",
+   "options": [
+    "$\\hat Y = -2{,}5X + 30{,}5$",
+    "$\\hat Y = 30{,}5X - 2{,}5$",
+    "$\\hat Y = -65X + 793$",
+    "$\\hat Y = 24613X + 6687$",
+    "$\\hat Y = 946{,}65X + 257{,}19$",
+    "Żadne z powyższych"
+   ],
+   "correct": [
+    0
+   ],
+   "keepOrder": true,
+   "explanation": "$\\mathbf X'\\mathbf X = \\begin{bmatrix}63 & 17\\\\ 17 & 5\\end{bmatrix}$, $\\mathbf X'\\mathbf y = \\begin{bmatrix}361\\\\110\\end{bmatrix}$, $\\det = 63\\cdot5 - 17^2 = 26$.\n$a = \\frac{5\\cdot361 - 17\\cdot110}{26} = \\frac{-65}{26} = -2{,}5$; $\\ b = \\frac{63\\cdot110 - 17\\cdot361}{26} = \\frac{793}{26} = 30{,}5$.\nOpcja c to liczniki bez dzielenia przez wyznacznik – pułapka.",
+   "note": "Klucz nie był widoczny – wynik obliczony.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-parabola",
+   "lecture": "wyklad-04",
+   "topic": "Parabola – interpretacja",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "text": "Oszacowano parabolę opisującą, jak zmienia się wydajność pracownika produkcyjnego (w sztukach na zmianę) w zależności od stażu pracy (w latach): $\\hat Y = -X^2 + 35X + 200$. Które z poniższych sformułowań są słuszne?",
+   "options": [
+    "maksymalna wydajność wynosi około 506 sztuk wyrobu",
+    "nie ma sensu prognozować wydajności pracownika pracującego 30 lat i więcej, bowiem model wskazuje ujemne wartości",
+    "zgodnie z tym modelem wydajność pracownika początkowo rośnie wraz ze wzrostem stażu pracy, a następnie zaczyna spadać",
+    "należy oczekiwać, że nowicjusz wykona 200 sztuk wyrobu w ciągu zmiany",
+    "najwyższą wydajność osiągają pracownicy między 17 a 18 rokiem pracy",
+    "nie ma sensu prognozować wydajności pracownika pracującego więcej niż 40 lat, bowiem model wskazuje ujemne wartości"
+   ],
+   "correct": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "explanation": "Wierzchołek: $X^* = -\\frac{b}{2a} = \\frac{35}{2} = 17{,}5$; $\\hat Y(17{,}5) = -306{,}25 + 612{,}5 + 200 = 506{,}25$.\n$\\hat Y(0) = 200$. Miejsca zerowe: $-X^2 + 35X + 200 = 0$ → $X = 40$ (dla $X > 40$ wartości ujemne). $\\hat Y(30) = -900 + 1050 + 200 = 350 > 0$ → zdanie o 30 latach fałszywe.",
+   "note": "Klucz nie był widoczny – odpowiedź obliczona.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-hiperbola",
+   "lecture": "wyklad-04",
+   "topic": "Hiperbola – interpretacja",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "text": "Na podstawie odpowiedzi studentów oszacowano model zależności uzyskanych ocen (Y) od czasu poświęconego na indywidualne przygotowanie się do egzaminu (X w godzinach): $\\hat Y = 6 - \\dfrac{15}{X}$. Które z poniższych wniosków są słuszne?",
+   "options": [
+    "postać analityczna modelu nie jest właściwa dla przedstawienia tego typu zależności, bowiem hiperbola nie jest funkcją ograniczoną",
+    "z modelu wynika, że studenci poświęcający na naukę 15 godzin otrzymali średnio ocenę bdb",
+    "aby oczekiwać wyniku 3,0 należałoby poświęcić na naukę przynajmniej 5 godzin",
+    "model wskazuje, że wraz z wydłużaniem czasu na naukę uzyskiwana ocena podwyższa się, ale coraz wolniej i nie osiągnie granicznego poziomu wskazanego przez wyraz wolny",
+    "model wskazuje, że wraz z wydłużaniem czasu na naukę uzyskiwana ocena obniża się"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "$\\hat Y(15) = 6 - 1 = 5$ (bdb). $6 - 15/X = 3$ → $X = 5$. Funkcja rosnąca (bo $-15/X$ rośnie), z asymptotą poziomą $Y = 6$ – jest ograniczona z góry, więc (a) fałsz.",
+   "note": "Klucz nie był widoczny – odpowiedź obliczona.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-elastycznosc-popyt",
+   "lecture": "wyklad-04",
+   "topic": "Model potęgowy – elastyczność",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2021/22"
+   },
+   "text": "Dany jest model dla wielkości popytu (Y – w tys. zł): $Y = 20\\cdot Cena^{-0,3}\\cdot Dochód^{0,5}\\cdot Reklama^{1,5}$. Zmienne objaśniające wyrażone były w zł. Jak zmieni się wartość popytu, jeżeli dochód przeciętny wzrósłby z 2000 zł do 2040 zł, zaś pozostałe czynniki nie zmieniłyby się?",
+   "options": [
+    "Dochód wzrósł o 40 jednostek, zatem (ceteris paribus) Y wzrośnie o około 40·0,5 = 20 tys. zł",
+    "Dochód wzrósł o 2%, zatem zmienna Y powinna wzrosnąć (ceteris paribus) o około 2·0,5 jednostek",
+    "Dochód wzrósł o 40 jednostek, zatem Y powinien wzrosnąć (ceteris paribus) o około 40·0,5% = 20%",
+    "Dochód wzrósł o 2%, zatem zmienna Y powinna wzrosnąć (ceteris paribus) o około 2·0,5% = 1%"
+   ],
+   "correct": [
+    3
+   ],
+   "keepOrder": true,
+   "explanation": "W modelu potęgowym wykładnik to **elastyczność**: wzrost $X$ o 1% → zmiana $Y$ o $\\beta\\%$. $\\frac{2040-2000}{2000} = 2\\%$ → $Y$ rośnie o ok. $2\\cdot0{,}5\\% = 1\\%$.",
+   "note": "Klucz nie był widoczny – odpowiedź ustalona merytorycznie.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-anova-r2",
+   "lecture": "wyklad-04",
+   "topic": "Raport Excela – R²",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 2 2019/20 · Poprawka 2019/20"
+   },
+   "text": "Na podstawie fragmentu raportu Excela wskaż prawidłowe sformułowania.\n\n**ANALIZA WARIANCJI**\n\n|  | df | SS | MS | F | Istotność F |\n|---|---|---|---|---|---|\n| Regresja | 1 | 128,3320929 | 128,3321 | 129,5252 | 2E-07 |\n| Resztkowy | 11 |  | 0,990789 |  |  |\n| Razem | 12 | 139,2307692 |  |  |  |",
+   "options": [
+    "Model jest źle dopasowany, gdyż nie mamy podanej wartości SKR",
+    "Model jest dobrze dopasowany do danych empirycznych",
+    "Model jest dobrze dopasowany, gdyż MS dla reszt jest większe niż 0,9",
+    "Dopasowanie modelu wynosi około 92,17%",
+    "Model jest źle dopasowany, gdyż dopasowanie modelu wynosi 7,83%"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "explanation": "$R^2 = \\frac{SS_{reg}}{SS_{razem}} = \\frac{128{,}332}{139{,}231} = 0{,}9217$. SKR da się wyliczyć: $139{,}231 - 128{,}332 = 10{,}899$ (albo $MS_{res}\\cdot df = 0{,}9908\\cdot 11$). 7,83% to $\\varphi^2 = 1 - R^2$ (współczynnik zbieżności) – nie „dopasowanie”.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-tstat",
+   "lecture": "wyklad-04",
+   "topic": "Raport Excela – test t",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 2 2019/20 · Poprawka 2019/20"
+   },
+   "text": "Na podstawie fragmentu raportu Excela wskaż prawidłowe sformułowania.\n\n|  | df | SS | MS |\n|---|---|---|---|\n| Regresja | 1 | 4084,609 | 4084,609 |\n| Resztkowy | 8 |  | 350,9864 |\n| Razem | 9 | 6892,5 |  |\n\n|  | Współczynniki | Błąd standardowy | t Stat |\n|---|---|---|---|\n| Przecięcie | 27,8 | 12,79819 |  |\n| Zmienna pom. Z1 | 7,036364 | 2,062615 |  |",
+   "options": [
+    "Model jest dobrze dopasowany do danych empirycznych, gdyż współczynnik determinacji wynosi ponad 0,9",
+    "Model jest policzony na podstawie 9 obserwacji",
+    "Na poziomie istotności 0,05 parametr przy zmiennej pom. Z1 jest istotnie różny od zera, gdyż statystyka t Stat jest wyższa niż 0,05",
+    "Na poziomie istotności 0,05 parametr przy zmiennej pom. Z1 jest istotnie różny od zera, gdyż statystyka t Stat jest niższa niż 0,05",
+    "Na poziomie istotności 0,05 parametr przy zmiennej pom. Z1 jest istotnie różny od zera, gdyż statystyka t Stat jest wyższa niż 2,306"
+   ],
+   "correct": [
+    4
+   ],
+   "explanation": "$t = \\frac{7{,}036}{2{,}063} = 3{,}41 > t_{0,05;8} = 2{,}306$ → istotny. Statystykę $t$ porównujemy z wartością krytyczną, a z $\\alpha = 0{,}05$ – **p-value**. $R^2 = 4084{,}6/6892{,}5 = 0{,}593$. df Razem $= n - 1 = 9$ → $n = 10$.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-absolwenci",
+   "lecture": "wyklad-04",
+   "topic": "Trend liniowy – prognoza, R²",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Kol. 2 2019/20 · Poprawka 2019/20"
+   },
+   "text": "Na podstawie informacji z lat 1995–2003 dotyczących liczby absolwentów pewnej uczelni (w tys. osób) uzyskano trend liniowy $Y = 1{,}3t + 0{,}5$, gdzie t = 1 dla 1995, a\n$(\\mathbf X'\\mathbf X)^{-1} = \\frac{1}{540}\\begin{bmatrix}9 & -45\\\\ -45 & 285\\end{bmatrix}$; SKR = 1,12; OSK = 102,52; T = 9 (SKR = suma kwadratów reszt).",
+   "options": [
+    "Model jest dobrze dopasowany, gdyż SKR (suma kwadratów reszt) jest mniejsza niż 0,05",
+    "Zgodnie z modelem, w 2017 roku spodziewamy się, że liczba absolwentów osiągnie 31,7 tys.",
+    "Zgodnie z modelem, w 2018 roku spodziewamy się, że liczba absolwentów osiągnie 31,7 tys.",
+    "Zgodnie z modelem spodziewamy się, że liczba absolwentów co roku zwiększa się o 1300 osób",
+    "Model jest dobrze dopasowany, gdyż współczynnik determinacji wynosi około 0,989"
+   ],
+   "correct": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "2018 → $t = 24$: $1{,}3\\cdot24 + 0{,}5 = 31{,}7$ (2017 → $t=23$ → 30,4). Parametr 1,3 tys. = 1300 osób rocznie. $R^2 = 1 - \\frac{SKR}{OSK} = 1 - \\frac{1{,}12}{102{,}52} = 0{,}989$. SKR nie porównuje się z poziomem istotności.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-exante-teoria",
+   "lecture": "wyklad-04",
+   "topic": "Błąd ex ante – teoria",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "text": "Błąd prognozy *ex-ante*:",
+   "options": [
+    "Jest oceną średniego odchylenia prognozy od „prawdziwej” wartości zmiennej",
+    "Może być liczony w oparciu o model oszacowany MNK",
+    "Może być liczony pod warunkiem znajomości postawionej prognozy",
+    "Jest oceną maksymalnego odchylenia prognozy od „prawdziwej” wartości zmiennej"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "explanation": "$S_p = S_e\\sqrt{1 + \\mathbf x_\\tau'(\\mathbf X'\\mathbf X)^{-1}\\mathbf x_\\tau}$ – liczony **przed** poznaniem realizacji, z modelu MNK; nie wymaga wartości samej prognozy (potrzebne są wartości zmiennych objaśniających $\\mathbf x_\\tau$). Mierzy **średnie** odchylenie.",
+   "note": "Klucz częściowy: zaznaczenie A, B, C dało 0,5 pkt → poprawne A i B.",
+   "points": 1
+  },
+  {
+   "id": "e-w4-exante-handel",
+   "lecture": "wyklad-04",
+   "topic": "Trend liniowy – błąd ex ante",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Poprawka 2019/20"
+   },
+   "points": 2,
+   "text": "W latach 1994–2002 zaobserwowano następujące wielkości udziału pracujących w handlu w ogólnej liczbie pracujących (w %):\n\n| Rok | 1994 | 1995 | 1996 | 1997 | 1998 | 1999 | 2000 | 2001 | 2002 |\n|---|---|---|---|---|---|---|---|---|---|\n| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| Udział | 7,1 | 7,3 | 7,2 | 7,4 | 7,5 | 7,6 | 7,6 | 7,9 | 7,9 |\n\nKlasyczną MNK wyznacz trend liniowy, sformułuj prognozę na rok 2004 i podaj **błąd ex ante** tej prognozy (3 miejsca po przecinku).",
+   "answers": [
+    {
+     "label": "Prognoza na 2004",
+     "value": 8.1
+    },
+    {
+     "label": "Błąd ex ante $S_p$",
+     "value": 0.098883
+    }
+   ],
+   "explanation": "$\\hat Y_t = 0,1t + 7,0$, $SKR = 0,04$, $S_e = \\sqrt{SKR/(9-2)} = 0,0756$.\n2004 → $t = 11$: $y^* = 8{,}1$. $\\mathbf x_\\tau = [11;\\,1]$, $\\mathbf x'(\\mathbf X'\\mathbf X)^{-1}\\mathbf x = 0,7111$.\n$S_p = 0,0756\\cdot\\sqrt{1 + 0,7111} = 0,0989$ (klucz: 0,098882646). Względny: $0{,}0989/8{,}1 = 1{,}22\\%$ → dopuszczalna.\n💡 Excel: `REGLINP(Y; t; PRAWDA; PRAWDA)` daje $S_e$; macierz `MACIERZ.ODW(MACIERZ.ILOCZYN(TRANSPONUJ(X);X))`."
+  },
+  {
+   "id": "e-w4-wyspy",
+   "lecture": "wyklad-04",
+   "topic": "Model potęgowy – estymacja",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 · Poprawka 2019/20"
+   },
+   "points": 2,
+   "text": "Dane: wyspy archipelagu Salomona – liczba gatunków ptaków (SP), odległość od źródłowego siedliska ($X_2$) i obszar wyspy ($X_3$). Oszacuj parametry funkcji $SP = A\\,X_2^{b_1}X_3^{b_2}$ i podaj parametr $b_2$ (wpływ wielkości wyspy na liczbę gatunków) oraz $b_1$. Wyniki z dokładnością do 3 miejsc.\n\n| Wyspa | l. gatunków | odległość | obszar |\n|---|---|---|---|\n| Nugu | 9 | 6,7 | 0,0577 |\n| Savo | 37 | 8,4 | 11,8 |\n| Three Sisters | 32 | 12,2 | 4,28 |\n| Mono | 43 | 17,8 | 28,1 |\n| Pavuvu/Baniko | 45 | 28,8 | 68 |\n| Borokua | 13 | 36,4 | 1,56 |\n| Nissan | 29 | 38,9 | 14,3 |\n| Bellona | 20 | 97,6 | 7,62 |\n| Rennell | 42 | 104,4 | 264 |\n| Sikaiana | 6 | 108,5 | 0,502 |\n| Ongtong Java | 9 | 147 | 3,69 |\n| Malaita | 69 | 30 | 1663 |\n| San Cristobal | 69 | 30 | 1193 |\n| Ndeni | 24 | 225 | 169 |\n| Espiritu Santo | 43 | 384 | 1520 |",
+   "answers": [
+    {
+     "label": "$b_2$ (obszar)",
+     "value": 0.261263
+    },
+    {
+     "label": "$b_1$ (odległość)",
+     "value": -0.327068
+    }
+   ],
+   "explanation": "Linearyzacja: $\\ln SP = \\ln A + b_1\\ln X_2 + b_2\\ln X_3$ → MNK na logarytmach (Excel: `REGLINP(LN(SP); LN(X2:X3))`).\nWynik: $\\ln SP = 3,6883 -0,3271\\ln X_2 + 0,2613\\ln X_3$, $R^2 = 0,947$, $A = e^{3,6883} = 39,98$.\nInterpretacja $b_2$: wyspa większa o 1% → ok. 0,26% więcej gatunków (elastyczność). Klucz: 0,261262729.\n⚠️ Typowy błąd: wpisanie $R^2$ lub parametru z modelu bez logarytmów."
+  },
+  {
+   "id": "e-w4-cobb-douglas",
+   "lecture": "wyklad-04",
+   "topic": "Funkcja Cobba-Douglasa",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 (Excel, zad 6)"
+   },
+   "points": 2,
+   "text": "PKB (GDP), zatrudnienie (Labor) i kapitał (Capital) w sektorze rolniczym Tajwanu 1958–1972. (1) Oszacuj $GDP = A\\,X_2^{b_1}X_3^{b_2}$ ($X_2$ – zatrudnienie, $X_3$ – kapitał). (2) Przyjmując, że kapitał rośnie zgodnie z trendem liniowym, podaj prognozę kapitału na 1973 r. (3) Dla zatrudnienia 275,00 w 1973 r. podaj prognozę PKB.\n\n| Rok | GDP | Labor | Capital |\n|---|---|---|---|\n| 1958 | 16607,7 | 275,5 | 17803,7 |\n| 1959 | 17511,3 | 274,4 | 18096,8 |\n| 1960 | 20171,2 | 269,7 | 18271,8 |\n| 1961 | 20932,9 | 267 | 19167,3 |\n| 1962 | 20406 | 267,8 | 19647,6 |\n| 1963 | 20831,6 | 275 | 20803,5 |\n| 1964 | 24806,3 | 283 | 22076,6 |\n| 1965 | 26465,8 | 300,7 | 23445,2 |\n| 1966 | 27403 | 307,5 | 24939 |\n| 1967 | 28628,7 | 303,7 | 26713,7 |\n| 1968 | 29904,5 | 304,7 | 29957,8 |\n| 1969 | 27508,2 | 298,6 | 31585,9 |\n| 1970 | 29035,5 | 295,5 | 33474,5 |\n| 1971 | 29281,5 | 299 | 34821,8 |\n| 1972 | 31535,8 | 288,1 | 41794,3 |",
+   "answers": [
+    {
+     "label": "$b_1$ (praca)",
+     "value": 1.498767
+    },
+    {
+     "label": "$b_2$ (kapitał)",
+     "value": 0.489858
+    },
+    {
+     "label": "Kapitał 1973",
+     "value": 38066.219048,
+     "tol": 1
+    },
+    {
+     "label": "PKB 1973",
+     "value": 28179.573668,
+     "tol": 56.35914733561637
+    }
+   ],
+   "explanation": "$\\ln GDP = -3,3385 + 1,4988\\ln L + 0,4899\\ln K$ ($R^2 = 0,889$).\nSuma elastyczności $b_1 + b_2 = 1,989$ – rosnące korzyści skali.\nTrend kapitału: $\\hat K_t = 1569,95t + 12947,05$ → 1973 ($t=16$): 38066,22.\nPKB 1973 $= e^{-3,3385}\\cdot 275^{1,4988}\\cdot 38066,2^{0,4899} \\approx 28179,6$.",
+   "note": "Arkusz z pliku Excela do kolokwium – nie wiadomo, o którą wartość pytano; wyniki obliczone."
+  },
+  {
+   "id": "e-w4-tornquist",
+   "lecture": "wyklad-04",
+   "topic": "Funkcja Törnquista",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 (Excel, zad 8)"
+   },
+   "points": 2,
+   "text": "W 10 rodzinach zaobserwowano przeciętny roczny dochód osobisty (X) i roczny wydatek na żywność (Y), na osobę, jako ułamek kwoty 10 tys. zł. Wydatki zależą od dochodu zgodnie z **funkcją Törnquista I rodzaju** $Y = \\dfrac{aX}{X + b}$. Wyznacz parametry $a$, $b$ oraz oszacuj wydatek (w zł) osoby o dochodzie 2,5 tys. zł.\n\n| Dochód X | 1/11 | 1/10 | 1/9 | 1/8 | 1/7 | 1/6 | 1/5 | 1/4 | 1/3 | 1/2 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Wydatek Y | 1/12 | 1/13 | 1/11 | 1/10 | 1/9 | 1/9 | 1/6 | 1/6 | 1/5 | 1/4 |",
+   "answers": [
+    {
+     "label": "$a$",
+     "value": 0.5
+    },
+    {
+     "label": "$b$",
+     "value": 0.5
+    },
+    {
+     "label": "Wydatek [zł]",
+     "value": 1666.666667,
+     "tol": 5
+    }
+   ],
+   "explanation": "Linearyzacja: $\\frac1Y = \\frac1a + \\frac ba\\cdot\\frac1X$ → regresja $1/Y$ na $1/X$ (tu $1/X$ i $1/Y$ to liczby całkowite z tabeli!).\n$\\frac1Y = 2,0000 + 1,0000\\cdot\\frac1X$ ($R^2 = 0,954$) → $a = 1/2,0000 = 0,5000$, $b = 1,0000\\cdot a = 0,5000$.\nDochód 2,5 tys. = 0,25 (w jednostkach 10 tys.): $Y = \\frac{0,5000\\cdot0{,}25}{0{,}25 + 0,5000} = 0,1667$ → ok. 1667 zł.",
+   "note": "Arkusz z pliku Excela do kolokwium – klucz nieznany, wyniki obliczone."
+  },
+  {
+   "id": "e-w4-wieloraka",
+   "lecture": "wyklad-04",
+   "topic": "Regresja wieloraka – prognoza",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 1 2019/20 (Excel, zad 9)"
+   },
+   "points": 2,
+   "text": "Tygodniowa sprzedaż TWS (tys. zł), wydatki na reklamę TV – TVP (tys. zł) i na prezentacje w salonach – SAL (tys. zł). Oszacuj $TWS = b_0 + b_1 TVP + b_2 SAL$, postaw prognozę sprzedaży na 17. tydzień przy **średnim** poziomie wydatków z poprzednich tygodni i podaj błąd ex ante. Oceń dopuszczalność przy progu 5%.\n\n| tydzień | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| TWS | 72,8 | 77,0 | 78,8 | 70,4 | 68,4 | 80,8 | 95,8 | 82,2 | 65,6 | 62,2 | 90,6 | 85,2 | 92,8 | 98,0 | 102,8 | 89,0 |\n| TVP | 13,0 | 11,2 | 15,8 | 10,2 | 11,2 | 17,0 | 14,6 | 14,6 | 8,2 | 8,4 | 19,0 | 16,0 | 17,4 | 16,4 | 20,2 | 17,6 |\n| SAL | 6,0 | 9,0 | 6,4 | 6,0 | 3,2 | 9,4 | 16,6 | 13,0 | 4,2 | 3,4 | 10,2 | 14,4 | 13,2 | 18,0 | 15,2 | 19,0 |",
+   "answers": [
+    {
+     "label": "$b_1$ (TVP)",
+     "value": 1.610145
+    },
+    {
+     "label": "$b_2$ (SAL)",
+     "value": 1.237465
+    },
+    {
+     "label": "Prognoza $y^*_{17}$",
+     "value": 82.025
+    },
+    {
+     "label": "Błąd ex ante $S_p$",
+     "value": 4.227455
+    }
+   ],
+   "explanation": "$\\widehat{TWS} = 45,867 + 1,610\\,TVP + 1,237\\,SAL$, $R^2 = 0,902$, $S_e = 4,101$.\nStatystyki t: 3,90 i 4,30 vs $t_{0,05;13} = 2,160$.\nPrzy średnich $X$ prognoza = średnia $Y$ (prosta MNK przechodzi przez punkt średnich): $y^* = 82,025$.\n$S_p = S_e\\sqrt{1 + \\mathbf x'(\\mathbf X'\\mathbf X)^{-1}\\mathbf x} = 4,227$; względny $= 5,15\\%$ → niedopuszczalna przy 5%.",
+   "note": "Arkusz z pliku Excela do kolokwium – klucz nieznany, wyniki obliczone (model bez korekty)."
+  },
+  {
+   "id": "v-w4-cross",
+   "lecture": "wyklad-04",
+   "topic": "MNK z macierzy CROSS",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Z macierzy CROSS wyznacz parametry modelu $\\hat Y = aX + b$ oraz SKR.\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 1406 |  |  |\n| X | 470 | 220 |  |\n| 1 | 104 | 40 | 8 |",
+   "answers": [
+    {
+     "label": "$a$",
+     "value": -2.5
+    },
+    {
+     "label": "$b$",
+     "value": 25.5
+    },
+    {
+     "label": "SKR",
+     "value": -71.0
+    }
+   ],
+   "explanation": "$\\det = 8\\cdot220 - 40^2 = 160$. $a = \\frac{8\\cdot470 - 40\\cdot104}{160} = -2,500$, $b = \\frac{220\\cdot104 - 40\\cdot470}{160} = 25,500$.\n$SKR = \\mathbf y'\\mathbf y - \\mathbf b'\\mathbf X'\\mathbf y = 1406 - (a\\cdot470 + b\\cdot104)$.",
+   "points": 1
+  },
+  {
+   "id": "v-w4-wykladniczy",
+   "lecture": "wyklad-04",
+   "topic": "Trend wykładniczy – linearyzacja",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Oszacowano $\\ln\\hat Y = 3{,}2 + 0{,}08t$, gdzie $Y$ – sprzedaż (mln zł), $t = 1$ dla 2015. Wskaż prawdziwe zdania.",
+   "options": [
+    "Model oryginalny: $\\hat Y = e^{3{,}2}\\cdot e^{0{,}08t} \\approx 24{,}5\\cdot e^{0{,}08t}$",
+    "Sprzedaż rośnie co roku o ok. 8% (dokładnie o ok. 8,3%)",
+    "Sprzedaż rośnie co roku o 0,08 mln zł",
+    "Prognoza na 2025 r. ($t = 11$) wynosi ok. 59 mln zł",
+    "Model oryginalny jest potęgowy"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "$e^{3,2} = 24,53$. Stopa wzrostu $e^{0,08} - 1 = 8,33\\%$. Dla $t = 11$: $e^{3,2 + 0,88} = e^{4,08} = 59,1$.",
+   "points": 1
+  },
+  {
+   "id": "v-w4-exante",
+   "lecture": "wyklad-04",
+   "topic": "Trend liniowy – błąd ex ante",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Dla szeregu 12, 14, 15, 15, 18, 19, 21, 22 ($t = 1..8$) oszacuj trend liniowy MNK, postaw prognozę na $t = 10$ i policz błąd ex ante oraz względny błąd ex ante [%].",
+   "answers": [
+    {
+     "label": "$y^*_{10}$",
+     "value": 24.857143
+    },
+    {
+     "label": "$S_p$",
+     "value": 0.83842
+    },
+    {
+     "label": "Względny [%]",
+     "value": 3.372953
+    }
+   ],
+   "explanation": "$\\hat y = 1,4286t + 10,5714$, $SKR = 2,2857$, $S_e = \\sqrt{SKR/6} = 0,6172$.\n$\\mathbf x' (\\mathbf X'\\mathbf X)^{-1}\\mathbf x = 0,8452$ → $S_p = 0,8384$."
+  },
+  {
+   "id": "v-w4-anova",
+   "lecture": "wyklad-04",
+   "topic": "Raport Excela – R², n",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Fragment raportu Excela (ANALIZA WARIANCJI):\n\n|  | df | SS | MS |\n|---|---|---|---|\n| Regresja | 2 | 540 | 270 |\n| Resztkowy | 17 |  | 8 |\n| Razem | 19 |  |  |\n\nPodaj liczbę obserwacji, SKR, $R^2$ oraz błąd standardowy reszt $S_e$.",
+   "answers": [
+    {
+     "label": "n",
+     "value": 20.0
+    },
+    {
+     "label": "SKR",
+     "value": 136.0
+    },
+    {
+     "label": "$R^2$",
+     "value": 0.798817
+    },
+    {
+     "label": "$S_e$",
+     "value": 2.828427
+    }
+   ],
+   "explanation": "df Razem $= n - 1 = 19$ → $n = 20$. $SKR = MS_{res}\\cdot df_{res} = 8\\cdot17 = 136$. $SS_{razem} = 540 + 136 = 676$, $R^2 = 540/676 = 0{,}799$. $S_e = \\sqrt{MS_{res}} = \\sqrt 8 = 2{,}828$.",
+   "points": 1
+  },
+  {
+   "id": "v-w4-parabola",
+   "lecture": "wyklad-04",
+   "topic": "Parabola – interpretacja",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Koszt jednostkowy (zł) w zależności od wielkości produkcji (tys. szt.): $\\hat K = 0{,}5X^2 - 12X + 110$. Przy jakiej produkcji koszt jednostkowy jest minimalny i ile wynosi?",
+   "answers": [
+    {
+     "label": "$X^*$ [tys. szt.]",
+     "value": 12.0
+    },
+    {
+     "label": "$K_{min}$ [zł]",
+     "value": 38.0
+    }
+   ],
+   "explanation": "$X^* = -\\frac{b}{2a} = \\frac{12}{2\\cdot0{,}5} = 12$; $K(12) = 72 - 144 + 110 = 38$ zł. Gałęzie w górę ($a > 0$) → minimum.",
+   "points": 1
+  },
+  {
+   "id": "v-w4-niepewnosc",
+   "lecture": "wyklad-04",
+   "topic": "Przedział predykcji",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o błędzie ex ante w klasycznym modelu regresji.",
+   "options": [
+    "Błąd ex ante jest najmniejszy, gdy $\\mathbf x_\\tau$ jest równy średnim wartościom zmiennych objaśniających",
+    "Im dalej wybiegamy w przyszłość (przy trendzie), tym większy błąd ex ante",
+    "Przedział predykcji jest węższy niż przedział ufności dla średniej",
+    "Jeśli przyszłe X są nieznane i też prognozowane, rzeczywista niepewność jest większa niż wynika ze wzoru klasycznego"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "Składnik $\\mathbf x'(\\mathbf X'\\mathbf X)^{-1}\\mathbf x$ rośnie z odległością od środka próby. Przedział predykcji zawiera dodatkowo wariancję nowego składnika losowego (+1 pod pierwiastkiem) – jest **szerszy**.",
+   "points": 1
+  },
+  {
+   "id": "e-w5-murarskie-125",
+   "lecture": "wyklad-05",
+   "topic": "Sezonowość multiplikatywna",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22 · Poprawka 2019/20"
+   },
+   "points": 3,
+   "text": "Analizowano zamówienia na roboty murarskie w pewnym zakładzie w kolejnych kwartałach lat 1990–1995 i sformułowano model: $Y = (1{,}25\\cdot t + 270)\\cdot S(t)$, gdzie $S(I)=0{,}5$; $S(II)=1{,}1$; $S(III)=1{,}4$; $S(IV) = ?$\na) uzupełnij brakujące odchylenie sezonowe dla IV kwartału;\nb) podaj, o ile zmienia się średnia liczba zamówień pomiędzy analogicznymi sezonami kolejnych cykli;\nc) postaw prognozę na II kwartał 1996 r. (2 miejsca po przecinku).",
+   "answers": [
+    {
+     "label": "a) $S(IV)$",
+     "value": 1.0
+    },
+    {
+     "label": "b) zmiana",
+     "value": 5.0
+    },
+    {
+     "label": "c) prognoza II kw. 1996",
+     "value": 332.75
+    }
+   ],
+   "explanation": "a) Multiplikatywnie wskaźniki sumują się do liczby faz: $0{,}5 + 1{,}1 + 1{,}4 + S(IV) = 4$ → $S(IV) = 1$.\nb) Między analogicznymi kwartałami mijają 4 okresy: $4\\cdot 1{,}25 = 5$.\nc) $t = 1$ dla I kw. 1990 → II kw. 1996 to $t = 26$: $(1{,}25\\cdot26 + 270)\\cdot1{,}1 = 302{,}5\\cdot1{,}1 = 332{,}75$.\n⚠️ Najczęstszy błąd: zła numeracja $t$ (np. $t = 25$ lub 27)."
+  },
+  {
+   "id": "e-w5-murarskie-10",
+   "lecture": "wyklad-05",
+   "topic": "Sezonowość multiplikatywna",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "points": 3,
+   "text": "Zamówienia na roboty murarskie w kolejnych kwartałach lat 1990–1995: model $Y = (1{,}0\\cdot t + 270)\\cdot S(t)$, gdzie $S(I)=0{,}6$; $S(II)=1{,}1$; $S(III)=1{,}4$; $S(IV) = ?$\na) uzupełnij $S(IV)$; b) o ile zmienia się średnia liczba zamówień pomiędzy analogicznymi sezonami kolejnych cykli; c) prognoza na **III kwartał 1996**.",
+   "answers": [
+    {
+     "label": "a) $S(IV)$",
+     "value": 0.9
+    },
+    {
+     "label": "b) zmiana",
+     "value": 4.0
+    },
+    {
+     "label": "c) prognoza III kw. 1996",
+     "value": 415.8
+    }
+   ],
+   "explanation": "a) $4 - 0{,}6 - 1{,}1 - 1{,}4 = 0{,}9$. b) $4\\cdot1{,}0 = 4$. c) III kw. 1996 → $t = 27$: $(27 + 270)\\cdot1{,}4 = 415{,}8$.",
+   "note": "Na kolokwium 2019/20 odpowiedzi 1,6; 1; 40 dały 0 pkt – wynik obliczony analogicznie do klucza wersji 2021/22."
+  },
+  {
+   "id": "e-w5-harmoniki",
+   "lecture": "wyklad-05",
+   "topic": "Analiza harmoniczna",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22 · Kol. 2 2019/20"
+   },
+   "points": 2,
+   "text": "Kwartalna sprzedaż konserw (3 lata danych, $n = 12$). Trend: SPRZEDAŻ = 0,005t + 1,515. Ze względu na sezonowość opisano zjawisko harmonikami o stałej amplitudzie. Tabela – od harmoniki o najdłuższym okresie (3 lata) do najkrótszego:\n\n| nr | $a_i$ (sin) | $b_i$ (cos) |\n|---|---|---|\n| 1 | -0,04254 | 0,651912 |\n| 2 | -0,30311 | -0,525 |\n| 3 | -1,8 | 2,233333 |\n| 4 | 0,274241 | 0,025 |\n| 5 | 0,592543 | -0,18525 |\n| 6 | 0 | 0,85 |\n\nNajwiększy udział w wyjaśnieniu zjawiska ma harmonika nr __ opisująca cykl oparty na __ kwartałach. Kolejna – nr __ (cykl __ kwartałów). Aby wyjaśnić ponad 90% zmienności sezonowej, należy użyć łącznie __ harmonik.",
+   "answers": [
+    {
+     "label": "1. harmonika nr",
+     "value": 3.0,
+     "tol": 0
+    },
+    {
+     "label": "…cykl [kwartały]",
+     "value": 4.0,
+     "tol": 0
+    },
+    {
+     "label": "2. harmonika nr",
+     "value": 6.0,
+     "tol": 0
+    },
+    {
+     "label": "…cykl [kwartały]",
+     "value": 2.0,
+     "tol": 0
+    },
+    {
+     "label": "Liczba harmonik >90%",
+     "value": 3.0,
+     "tol": 0
+    }
+   ],
+   "explanation": "Amplituda$^2$: $A_i^2 = a_i^2 + b_i^2$ → $A_1^2=0,427$, $A_2^2=0,368$, $A_3^2=8,228$, $A_4^2=0,076$, $A_5^2=0,385$, $A_6^2=0,722$.\nUdział harmoniki ~ $A_i^2$ / suma. Największe: nr 3 (≈80%), nr 6 (≈7%), potem nr 1 (≈4%) → razem > 90% przy **3** harmonikach.\nOkres harmoniki $i$: $n/i$ = 12/3 = **4 kwartały** (cykl roczny), 12/6 = **2 kwartały**."
+  },
+  {
+   "id": "v-w5-addytywna",
+   "lecture": "wyklad-05",
+   "topic": "Wskaźniki sezonowości – addytywne",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Surowe efekty sezonowe (model addytywny, dane kwartalne) wynoszą: $-8{,}3$; $+12{,}3$; $-5{,}7$; $-1{,}3$. Oczyść je (postulat normalizacji) i postaw prognozę na II kwartał, jeśli trend w tym okresie wynosi 150.",
+   "answers": [
+    {
+     "label": "Oczyszczony efekt II kw.",
+     "value": 13.05
+    },
+    {
+     "label": "Prognoza II kw.",
+     "value": 163.05
+    }
+   ],
+   "explanation": "Suma surowych $= -3$, średnia $-0{,}75$ → od każdego odejmujemy $-0{,}75$ (dodajemy 0,75). II kw.: $12{,}3 + 0{,}75 = 13{,}05$. Prognoza: $150 + 13{,}05 = 163{,}05$."
+  },
+  {
+   "id": "v-w5-multiplikatywna",
+   "lecture": "wyklad-05",
+   "topic": "Wskaźniki sezonowości – multiplikatywne",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Surowe wskaźniki sezonowości (model multiplikatywny, kwartały): 0,82; 1,15; 1,25; 0,86. Oczyść je i postaw prognozę na III kwartał, jeśli wartość trendu wynosi 400.",
+   "answers": [
+    {
+     "label": "Oczyszczony wskaźnik III kw.",
+     "value": 1.22549
+    },
+    {
+     "label": "Prognoza III kw.",
+     "value": 490.196078
+    }
+   ],
+   "explanation": "Suma $= 4{,}08$, średnia $1{,}02$ → dzielimy każdy przez 1,02. III kw.: $1{,}25/1{,}02 = 1{,}2255$. Prognoza: $400\\cdot1{,}2255 = 490{,}2$."
+  },
+  {
+   "id": "v-w5-dummy",
+   "lecture": "wyklad-05",
+   "topic": "Zmienne zero-jedynkowe",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Modelujesz kwartalną sprzedaż: $Y_t = \\beta t + \\sum_j \\gamma_j Z_{jt} + \\alpha_0 + \\varepsilon_t$. Wskaż prawdziwe zdania.",
+   "options": [
+    "Nie można jednocześnie użyć wyrazu wolnego i wszystkich czterech zmiennych $Z_1..Z_4$",
+    "Przyczyną problemu jest doskonała współliniowość ($Z_1+Z_2+Z_3+Z_4 = 1$)",
+    "Parametr przy $Z_j$ mierzy efekt sezonu $j$ (względem pominiętego sezonu, jeśli jest wyraz wolny)",
+    "Zmienne zero-jedynkowe nadają się tylko do sezonowości multiplikatywnej"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "To **pułapka zmiennych zero-jedynkowych** – $(\\mathbf X'\\mathbf X)^{-1}$ nie istnieje. Usuwamy wyraz wolny albo jedną zmienną $Z_j$.",
+   "points": 1
+  },
+  {
+   "id": "v-w5-addytywna-multipl",
+   "lecture": "wyklad-05",
+   "topic": "Addytywna vs multiplikatywna",
+   "type": "single",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Sprzedaż firmy szybko rośnie, a wahania sezonowe w sztukach z roku na rok są coraz większe (stały procent poziomu). Który model sezonowości wybrać?",
+   "options": [
+    "Multiplikatywny: $Y = S\\cdot C$",
+    "Addytywny: $Y = S + C$",
+    "Bez znaczenia – oba dadzą to samo",
+    "Model Browna"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Stałe są **ilorazy** (wahania rosną wraz z poziomem, efekt „lejka”) → multiplikatywny. Addytywny, gdy stałe są **różnice** w jednostkach.",
+   "points": 1
+  },
+  {
+   "id": "v-w5-harmonika-okres",
+   "lecture": "wyklad-05",
+   "topic": "Analiza harmoniczna",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Dane miesięczne z 2 lat ($n = 24$). Harmonika nr 2 ma $a_2 = 3$, $b_2 = 4$. Podaj okres tej harmoniki (w miesiącach) i jej amplitudę.",
+   "answers": [
+    {
+     "label": "Okres [mies.]",
+     "value": 12.0,
+     "tol": 0
+    },
+    {
+     "label": "Amplituda",
+     "value": 5.0
+    }
+   ],
+   "explanation": "Okres $= n/i = 24/2 = 12$ miesięcy (cykl roczny). $A = \\sqrt{a^2 + b^2} = \\sqrt{9 + 16} = 5$.",
+   "points": 1
+  },
+  {
+   "id": "e-w6-logit-kredyt",
+   "lecture": "wyklad-06",
+   "topic": "Logit – prawdopodobieństwo",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22"
+   },
+   "points": 2,
+   "text": "Szacowano prawdopodobieństwo niespłacenia kredytu. Na podstawie dochodu (X3), wielkości kredytu (X2) i kategorii ryzyka ze scoringu (X1, od 0 – brak ryzyka do 4 – wysokie) oszacowano model **logitowy**:\n\n| X3 | X2 | X1 | w. wolny |\n|---|---|---|---|\n| 0,001161 | 0,00108 | 2,44754 | -14,5 |\n\nKlienci:\n\n| Klient | X3 | X2 | X1 |\n|---|---|---|---|\n| 1 | 300 | 5713,55 | 4 |\n| 2 | 400 | 3200,00 | 2 |\n| 3 | 500 | 4515,25 | 1 |\n| 4 | 600 | 14015,55 | 0 |\n\nPodaj prawdopodobieństwo niespłacenia dla klienta 4 i klienta 2 (3 miejsca po przecinku).",
+   "answers": [
+    {
+     "label": "Klient 4",
+     "value": 0.791401,
+     "tol": 0.0015
+    },
+    {
+     "label": "Klient 2",
+     "value": 0.003387,
+     "tol": 0.0015
+    }
+   ],
+   "explanation": "$z = -14{,}5 + 2{,}44754X_1 + 0{,}00108X_2 + 0{,}001161X_3$, $\\;p = \\frac{e^z}{1 + e^z} = \\frac{1}{1 + e^{-z}}$.\nKlient 4: $z = 1,3334$ → $p = 0,7914$. Klient 2: $z = -5,6845$ → $p = 0,0034$.\n💡 Excel: `=1/(1+EXP(-z))`."
+  },
+  {
+   "id": "v-w6-logit-efekt",
+   "lecture": "wyklad-06",
+   "topic": "Logit – efekt krańcowy",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "W modelu logitowym $\\ln\\frac{P}{1-P} = -3 + 0{,}05X$ ($X$ – dochód w setkach zł). Dla $X = 50$ policz prawdopodobieństwo, szansę oraz efekt krańcowy $\\partial P/\\partial X$.",
+   "answers": [
+    {
+     "label": "$P$",
+     "value": 0.377541
+    },
+    {
+     "label": "Szansa $P/(1-P)$",
+     "value": 0.606531
+    },
+    {
+     "label": "Efekt krańcowy",
+     "value": 0.01175,
+     "tol": 0.0002
+    }
+   ],
+   "explanation": "$z = -3 + 2{,}5 = -0{,}5$; $P = 1/(1+e^{0,5}) = 0,3775$; szansa $= e^z = 0,6065$; efekt $= \\beta P(1-P) = 0{,}05\\cdot0,3775\\cdot0,6225 = 0,01175$.",
+   "points": 1
+  },
+  {
+   "id": "v-w6-lpm",
+   "lecture": "wyklad-06",
+   "topic": "LPM, probit, logit – teoria",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o modelach wyboru dyskretnego.",
+   "options": [
+    "Liniowy model prawdopodobieństwa może dawać „prawdopodobieństwa” spoza przedziału [0; 1]",
+    "W LPM składnik losowy jest heteroskedastyczny",
+    "W logicie efekt krańcowy jest największy przy P = 0,5 i wynosi wtedy β/4",
+    "Parametry probitu i logitu interpretujemy wprost jako zmianę prawdopodobieństwa",
+    "Parametry logitu są zwykle ok. 1,6 razy większe niż probitu"
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "explanation": "W probicie/logicie interpretujemy **znak** parametru i efekty krańcowe, a nie wielkość parametru wprost (skala zależy od normalizacji wariancji).",
+   "points": 1
+  },
+  {
+   "id": "v-w6-probit",
+   "lecture": "wyklad-06",
+   "topic": "Probit – prawdopodobieństwo",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "W modelu probitowym $\\mathbf x\\boldsymbol\\beta = 0{,}8$ dla danego klienta. Podaj prawdopodobieństwo $P = \\Phi(0{,}8)$ oraz – dla porównania – wartość logitu $1/(1+e^{-0{,}8})$.",
+   "answers": [
+    {
+     "label": "Probit $\\Phi(0,8)$",
+     "value": 0.788145
+    },
+    {
+     "label": "Logit",
+     "value": 0.689974
+    }
+   ],
+   "explanation": "$\\Phi(0{,}8) = 0,7881$ (Excel: `ROZKŁAD.NORMALNY.S(0,8;PRAWDA)`); logit: 0,6900. Przy tym samym $\\mathbf x\\boldsymbol\\beta$ dają różne wartości, bo parametry probitu i logitu mają inne skale.",
+   "points": 1
+  },
+  {
+   "id": "v-w6b-tobit",
+   "lecture": "wyklad-06b",
+   "topic": "Model tobitowy – teoria",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o modelu tobitowym.",
+   "options": [
+    "Stosujemy go, gdy zmienna zależna jest ocenzurowana (np. wiele zer w wydatkach)",
+    "KMNK na całej próbie daje obciążone oszacowania parametrów",
+    "Szacujemy go metodą największej wiarygodności",
+    "Literatura sugeruje go, gdy ocenzurowaniu podlega ok. 25–75% obserwacji",
+    "Obcięcie próby i cenzurowanie to to samo"
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Przy **cenzurowaniu** znamy X dla wszystkich, a Y tylko „na granicy”; przy **obcięciu** obserwacje spoza zakresu w ogóle znikają z próby.",
+   "points": 1
+  },
+  {
+   "id": "v-w6b-efekty",
+   "lecture": "wyklad-06b",
+   "topic": "Model tobitowy – efekty cząstkowe",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Model tobitowy wydatków na leki (cenzurowanie w 0). Jakie trzy typy efektów cząstkowych można policzyć dla zmiennej „wiek”?",
+   "options": [
+    "Wpływ na prawdopodobieństwo, że wydatki są dodatnie",
+    "Wpływ na wydatki osób, które już kupują leki (warunkowa wartość oczekiwana)",
+    "Wpływ na przeciętne wydatki w całej populacji (bezwarunkowa wartość oczekiwana)",
+    "Wpływ na wariancję składnika losowego"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Trzy efekty: na $P(y>0)$, na $E(y\\mid y>0)$ i na $E(y)$ – ten ostatni łączy oba kanały.",
+   "points": 1
+  },
+  {
+   "id": "e-seg-exante",
+   "lecture": "uzup-segmentowe",
+   "topic": "Trend segmentowy – błąd ex ante",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22 · Kol. 2 2019/20 · Poprawka 2019/20"
+   },
+   "text": "W pewnym niewielkim mieście od 1988 roku usługi doradztwa rachunkowego prowadziła tylko jedna firma „Nowak–księgi”. Na podstawie obserwacji przychodów (Y, tys. zł) z lat 1988–2004 (**t = 1 w 1988**) oszacowano trend globalny:\n$\\hat Y_t = 1{,}38t + 23{,}77$, $OSK = 1451{,}1$, $SKR = 668{,}6$.\nOd 1994 do 1999 r. włącznie działała też konkurencyjna firma, więc oszacowano trend segmentowy z trzech segmentów liniowych (punkty zwrotne: 1994 i 2000):\n- Segment 1: $\\hat Y_t = 5{,}8t + 10{,}5$, $SKR_1 = 4{,}42$, $RSK_1 = 582{,}9$\n- Segment 2: $\\hat Y_t = -1{,}5t + 48{,}3$, $SKR_2 = 0{,}34$, $RSK_2 = 37{,}16$\n- Segment 3: $\\hat Y_t = 4{,}8t - 27$, $SKR_3 = 7{,}6$, $RSK_3 = 230{,}4$, zaś $(\\mathbf X'\\mathbf X)_3^{-1} = \\frac{1}{50}\\begin{bmatrix}5 & -75\\\\ -75 & 1135\\end{bmatrix}$\n\nDla oszacowanego modelu oblicz **błąd ex-ante prognozy na 2006 rok** (4 miejsca po przecinku).",
+   "answers": [
+    {
+     "label": "$S_p$ (2006)",
+     "value": 1.773748,
+     "tol": 0.0006
+    }
+   ],
+   "explanation": "1. Prognoza z ostatniego segmentu: 2006 → $\\tau = 19$, $y^* = 4{,}8\\cdot19 - 27 = 64{,}2$.\n2. $S_e^2 = \\frac{\\sum SKR_i}{T - 6} = \\frac{4{,}42 + 0{,}34 + 7{,}6}{17 - 6} = 1{,}1236$ (3 segmenty × 2 parametry).\n3. $\\mathbf x_\\tau = [19;\\ 1]$: $\\mathbf x'(\\mathbf X'\\mathbf X)_3^{-1}\\mathbf x = \\frac{5\\cdot361 - 2\\cdot75\\cdot19 + 1135}{50} = 1{,}8$.\n4. $S_p = \\sqrt{1{,}1236\\cdot(1 + 1{,}8)} = 1{,}7737$ (klucz: 1,773748).\n⚠️ Odpowiedzi 584,6092 i 0,0225 były błędne (złe zakresy w Excelu / SKR globalny).",
+   "points": 1
+  },
+  {
+   "id": "e-seg-chow-1969",
+   "lecture": "uzup-segmentowe",
+   "topic": "Test Chowa",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22"
+   },
+   "points": 3,
+   "text": "W tabeli podano wielkości przyrostu naturalnego (w promilach). Zaproponowano punkty zwrotne dla t = 7 (rok 1969) oraz t = 15 (rok 1977). Część obliczeń wykonano w postaci tabel CROSS dla potencjalnych segmentów.\n\n| Rok | 1963 | 1964 | 1965 | 1966 | 1967 | 1968 | 1969 | 1970 | 1971 | 1972 | 1973 | 1974 | 1975 | 1976 | 1977 | 1978 | 1979 | 1980 | 1981 | 1982 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |\n| Przyrost | 10,6 | 10,3 | 9,7 | 9,5 | 8,9 | 8,7 | 7,8 | 8,1 | 8,5 | 9,0 | 9,6 | 9,8 | 10,1 | 10,6 | 9,5 | 9,7 | 9,6 | 9,8 | 9,8 | 10,1 |\n\n**I segment** (t = 1–6):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 557,69 | 195 | 57,7 |\n| X | 195 | 91 | 21 |\n| 1 | 57,7 | 21 | 6 |\n\n**II segment** (t = 7–14):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 682,27 | 788,8 | 73,5 |\n| X | 788,8 | 924 | 84 |\n| 1 | 73,5 | 84 | 8 |\n\n**III segment** (t = 15–20):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 570,59 | 1025,5 | 58,5 |\n| X | 1025,5 | 1855 | 105 |\n| 1 | 58,5 | 105 | 6 |\n\nb) Podaj wartość statystyki F testu Chowa, na której podstawie można zweryfikować istotność punktu zwrotnego w **1969** roku (2 miejsca po przecinku).",
+   "answers": [
+    {
+     "label": "F Chowa (1969)",
+     "value": 446.631899,
+     "tol": 0.05
+    }
+   ],
+   "explanation": "Z każdej tabeli: $\\mathbf b = (\\mathbf X'\\mathbf X)^{-1}\\mathbf X'\\mathbf y$, $SKR = \\mathbf y'\\mathbf y - \\mathbf b'\\mathbf X'\\mathbf y$ → $SKR_I = 0,0482$, $SKR_{II} = 0,0673$, $SKR_{III} = 0,0400$.\nModel łączny: **sumujemy tabele CROSS** dwóch segmentów i liczymy jego SKR.\n$F = \\frac{(SKR_o - SKR_s)/2}{SKR_s/(n - 4)}$, $F_{0,05;2;10} = 4,10$.\n- 1969 (I+II): $SKR_o = 10,4284$, $SKR_s = 0,1155$ → $F = 446,63$ → **jest** punkt zwrotny.\n- 1977 (II+III): $SKR_o = 3,7027$, $SKR_s = 0,1073$ → $F = 167,60$ → **jest** punkt zwrotny.\n⚠️ W Excelu $F_{kr}$ = `ROZKŁAD.F.ODW.PS(0,05;2;10)`, nie `ROZKŁAD.F.ODW` (lewy ogon!)."
+  },
+  {
+   "id": "e-seg-chow-1977",
+   "lecture": "uzup-segmentowe",
+   "topic": "Test Chowa",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "points": 3,
+   "text": "W tabeli podano wielkości przyrostu naturalnego (w promilach). Zaproponowano punkty zwrotne dla t = 7 (rok 1969) oraz t = 15 (rok 1977). Część obliczeń wykonano w postaci tabel CROSS dla potencjalnych segmentów.\n\n| Rok | 1963 | 1964 | 1965 | 1966 | 1967 | 1968 | 1969 | 1970 | 1971 | 1972 | 1973 | 1974 | 1975 | 1976 | 1977 | 1978 | 1979 | 1980 | 1981 | 1982 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |\n| Przyrost | 10,6 | 10,3 | 9,7 | 9,5 | 8,9 | 8,7 | 7,8 | 8,1 | 8,5 | 9,0 | 9,6 | 9,8 | 10,1 | 10,6 | 9,5 | 9,7 | 9,6 | 9,8 | 9,8 | 10,1 |\n\n**I segment** (t = 1–6):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 557,69 | 195 | 57,7 |\n| X | 195 | 91 | 21 |\n| 1 | 57,7 | 21 | 6 |\n\n**II segment** (t = 7–14):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 682,27 | 788,8 | 73,5 |\n| X | 788,8 | 924 | 84 |\n| 1 | 73,5 | 84 | 8 |\n\n**III segment** (t = 15–20):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 570,59 | 1025,5 | 58,5 |\n| X | 1025,5 | 1855 | 105 |\n| 1 | 58,5 | 105 | 6 |\n\nb) Podaj wartość statystyki F testu Chowa, na której podstawie można zweryfikować istotność punktu zwrotnego w **1977** roku, gdyby przyjąć rok 1969 za punkt zwrotny (wybór 1969 jest arbitralny).",
+   "answers": [
+    {
+     "label": "F Chowa (1977)",
+     "value": 167.600017,
+     "tol": 0.05
+    }
+   ],
+   "explanation": "Z każdej tabeli: $\\mathbf b = (\\mathbf X'\\mathbf X)^{-1}\\mathbf X'\\mathbf y$, $SKR = \\mathbf y'\\mathbf y - \\mathbf b'\\mathbf X'\\mathbf y$ → $SKR_I = 0,0482$, $SKR_{II} = 0,0673$, $SKR_{III} = 0,0400$.\nModel łączny: **sumujemy tabele CROSS** dwóch segmentów i liczymy jego SKR.\n$F = \\frac{(SKR_o - SKR_s)/2}{SKR_s/(n - 4)}$, $F_{0,05;2;10} = 4,10$.\n- 1969 (I+II): $SKR_o = 10,4284$, $SKR_s = 0,1155$ → $F = 446,63$ → **jest** punkt zwrotny.\n- 1977 (II+III): $SKR_o = 3,7027$, $SKR_s = 0,1073$ → $F = 167,60$ → **jest** punkt zwrotny.\n⚠️ W Excelu $F_{kr}$ = `ROZKŁAD.F.ODW.PS(0,05;2;10)`, nie `ROZKŁAD.F.ODW` (lewy ogon!)."
+  },
+  {
+   "id": "e-seg-chow-decyzja",
+   "lecture": "uzup-segmentowe",
+   "topic": "Test Chowa – decyzja",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2021/22 · Kol. 2 2019/20"
+   },
+   "text": "W tabeli podano wielkości przyrostu naturalnego (w promilach). Zaproponowano punkty zwrotne dla t = 7 (rok 1969) oraz t = 15 (rok 1977). Część obliczeń wykonano w postaci tabel CROSS dla potencjalnych segmentów.\n\n| Rok | 1963 | 1964 | 1965 | 1966 | 1967 | 1968 | 1969 | 1970 | 1971 | 1972 | 1973 | 1974 | 1975 | 1976 | 1977 | 1978 | 1979 | 1980 | 1981 | 1982 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |\n| Przyrost | 10,6 | 10,3 | 9,7 | 9,5 | 8,9 | 8,7 | 7,8 | 8,1 | 8,5 | 9,0 | 9,6 | 9,8 | 10,1 | 10,6 | 9,5 | 9,7 | 9,6 | 9,8 | 9,8 | 10,1 |\n\n**I segment** (t = 1–6):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 557,69 | 195 | 57,7 |\n| X | 195 | 91 | 21 |\n| 1 | 57,7 | 21 | 6 |\n\n**II segment** (t = 7–14):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 682,27 | 788,8 | 73,5 |\n| X | 788,8 | 924 | 84 |\n| 1 | 73,5 | 84 | 8 |\n\n**III segment** (t = 15–20):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 570,59 | 1025,5 | 58,5 |\n| X | 1025,5 | 1855 | 105 |\n| 1 | 58,5 | 105 | 6 |\n\na) Na podstawie danych można stwierdzić, że:",
+   "options": [
+    "w 1969 r. **jest** punkt zwrotny i w 1977 r. **jest** punkt zwrotny",
+    "w 1969 r. jest punkt zwrotny, a w 1977 r. nie ma",
+    "w 1969 r. nie ma punktu zwrotnego, a w 1977 r. jest",
+    "w żadnym z tych lat nie ma punktu zwrotnego"
+   ],
+   "correct": [
+    0
+   ],
+   "keepOrder": true,
+   "explanation": "Z każdej tabeli: $\\mathbf b = (\\mathbf X'\\mathbf X)^{-1}\\mathbf X'\\mathbf y$, $SKR = \\mathbf y'\\mathbf y - \\mathbf b'\\mathbf X'\\mathbf y$ → $SKR_I = 0,0482$, $SKR_{II} = 0,0673$, $SKR_{III} = 0,0400$.\nModel łączny: **sumujemy tabele CROSS** dwóch segmentów i liczymy jego SKR.\n$F = \\frac{(SKR_o - SKR_s)/2}{SKR_s/(n - 4)}$, $F_{0,05;2;10} = 4,10$.\n- 1969 (I+II): $SKR_o = 10,4284$, $SKR_s = 0,1155$ → $F = 446,63$ → **jest** punkt zwrotny.\n- 1977 (II+III): $SKR_o = 3,7027$, $SKR_s = 0,1073$ → $F = 167,60$ → **jest** punkt zwrotny.\n⚠️ W Excelu $F_{kr}$ = `ROZKŁAD.F.ODW.PS(0,05;2;10)`, nie `ROZKŁAD.F.ODW` (lewy ogon!).",
+   "points": 1
+  },
+  {
+   "id": "v-seg-chow",
+   "lecture": "uzup-segmentowe",
+   "topic": "Test Chowa",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 3,
+   "text": "Sprzedaż firmy (mln zł) w latach t = 1..14. Podejrzewamy punkt zwrotny w t = 8. Tabele CROSS segmentów:\n\n**Segment I** (t = 1–7):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 4830,6 | 782,4 | 181,8 |\n| X | 782,4 | 140,0 | 28,0 |\n| 1 | 181,8 | 28,0 | 7 |\n\n**Segment II** (t = 8–14):\n\n| CROSS | Y | X | 1 |\n|---|---|---|---|\n| Y | 5230,56 | 2070,0 | 190,8 |\n| X | 2070,0 | 875,0 | 77,0 |\n| 1 | 190,8 | 77,0 | 7 |\n\nPodaj SKR segmentu I, SKR modelu łącznego oraz statystykę F Chowa.",
+   "answers": [
+    {
+     "label": "$SKR_I$",
+     "value": 0.171429
+    },
+    {
+     "label": "$SKR_o$ (łączny)",
+     "value": 129.941275,
+     "tol": 0.2598825494505436
+    },
+    {
+     "label": "F Chowa",
+     "value": 1452.674556,
+     "tol": 4.358023668636558
+    }
+   ],
+   "explanation": "Seg. I: $\\hat y = 1,9714t + 18,0857$, $SKR_I = 0,1714$. Seg. II: $\\hat y = -1,0286t + 38,5714$, $SKR_{II} = 0,2743$.\nŁączny (CROSS zsumowane): $SKR_o = 129,9413$. $F = \\frac{(129,9413 - 0,4457)/2}{0,4457/10} = 1452,67 > F_{kr} = 4{,}10$ → punkt zwrotny istotny."
+  },
+  {
+   "id": "v-seg-exante",
+   "lecture": "uzup-segmentowe",
+   "topic": "Trend segmentowy – błąd ex ante",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "points": 2,
+   "text": "Trend segmentowy z 2 segmentów oszacowano na $T = 14$ obserwacjach: $SKR_1 = 3{,}2$, $SKR_2 = 2{,}8$. Ostatni segment obejmuje $t = 8..14$ i ma $(\\mathbf X'\\mathbf X)^{-1}_2 = \\frac{1}{196}\\begin{bmatrix}7 & -77\\\\ -77 & 875\\end{bmatrix}$ (kolejność $[t, 1]$). Model 2. segmentu: $\\hat y = 1{,}5t + 12$. Podaj prognozę i błąd ex ante na $t = 16$.",
+   "answers": [
+    {
+     "label": "$y^*_{16}$",
+     "value": 36.0
+    },
+    {
+     "label": "$S_p$",
+     "value": 1.105183
+    }
+   ],
+   "explanation": "$S_e^2 = \\frac{3{,}2 + 2{,}8}{14 - 4} = 0{,}6$. $\\mathbf x'(\\mathbf X'\\mathbf X)^{-1}\\mathbf x = \\frac{7\\cdot256 - 2\\cdot77\\cdot16 + 875}{196} = 1,0357$.\n$S_p = \\sqrt{0{,}6\\cdot(1 + 1,0357)} = 1,1052$."
+  },
+  {
+   "id": "e-anal-cukier",
+   "lecture": "uzup-analogie",
+   "topic": "Analogie przestrzenno-czasowe",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "points": 2,
+   "text": "Spożycie cukru w kg na mieszkańca w trzech krajach europejskich przedstawia tabela. W Polsce w 2018 r. spożycie cukru wynosiło 42 kg na mieszkańca.\n\n| Kraj | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 |\n|---|---|---|---|---|---|---|---|\n| Niemcy | 46 | 47 | 42 | 39 | 38 | 38 | 39 |\n| Dania | 45 | 45 | 46 | 42 | 37 | 39 | 38 |\n| Wielka Brytania | 46 | 45 | 43 | 45 | 39 | 40 | 40 |\n\nWspółczynnik korelacji szeregu spożycia cukru w Polsce w latach 2008–2018 z szeregami: Niemiec 2001–2011 wynosił 0,9, Danii 2002–2012 – 0,95, Wielkiej Brytanii 2001–2011 – 0,93. Metodą **analogii przestrzenno-czasowych** sporządź prognozy spożycia cukru w Polsce na 2020 i 2021 r.",
+   "answers": [
+    {
+     "label": "2020",
+     "value": 38.341727,
+     "tol": 0.02,
+     "alts": [
+      39.0
+     ]
+    },
+    {
+     "label": "2021",
+     "value": 38.334532,
+     "tol": 0.02,
+     "alts": [
+      38.0
+     ]
+    }
+   ],
+   "explanation": "Przesunięcia: Niemcy i WB – 7 lat (PL 2018 ↔ 2011), Dania – 6 lat (PL 2018 ↔ 2012).\nΔ = $y_{PL}(2018) - y_i$(odpowiednik): Niemcy $42-42=0$, Dania $42-42=0$, WB $42-43=-1$.\nPrognozy cząstkowe 2020 (odpowiedniki 2013/2014/2013): 38; 39; 38. 2021: 38; 38; 39.\nŚrednia ważona korelacjami: 2020 = 38,34, 2021 = 38,33.\n*(Akceptowana też wersja tylko z krajem o najwyższej korelacji – Dania: 39 i 38.)*",
+   "note": "Brak klucza – metoda odtworzona z arkusza rozwiązań (średnia ważona korelacjami). Zapytaj prowadzącego o wymagany wariant."
+  },
+  {
+   "id": "e-anal-maka",
+   "lecture": "uzup-analogie",
+   "topic": "Analogie przestrzenno-czasowe",
+   "type": "numeric",
+   "source": {
+    "type": "exam",
+    "label": "Poprawka 2019/20"
+   },
+   "points": 2,
+   "text": "Spożycie mąki w kg na mieszkańca w trzech krajach europejskich przedstawia tabela:\n\n| Kraj | '09 | '10 | '11 | '12 | '13 | '14 | '15 |\n|---|---|---|---|---|---|---|---|\n| Belgia | 36 | 37 | 37 | 37 | 38 | 38 | 39 |\n| Dania | 35 | 35 | 36 | 36 | 37 | 39 | 38 |\n| Węgry | 36 | 35 | 34 | 35 | 34 | 35 | 35 |\n\nW Polsce w 2018 r. spożycie mąki wynosiło 43 kg na mieszkańca. Największy współczynnik korelacji szeregu spożycia mąki w Polsce w latach 2008–2018 z szeregami Belgii w latach 2001–2011 wynosił 0,91, Danii 2002–2012 – 0,95 i Węgier 2001–2011 – 0,33. Metodą analogii przestrzenno-czasowych sporządź prognozy na 2020 i 2021 r.",
+   "answers": [
+    {
+     "label": "2020",
+     "value": 45.021505,
+     "tol": 0.02,
+     "alts": [
+      46.0,
+      46.583
+     ]
+    },
+    {
+     "label": "2021",
+     "value": 44.510753,
+     "tol": 0.02,
+     "alts": [
+      45.0,
+      45.389
+     ]
+    }
+   ],
+   "explanation": "Węgry ($r = 0{,}33$) odrzucamy – za słaba analogia.\nBelgia (przesunięcie 7 lat): PL 2018 ↔ BE 2011 = 37, Δ = 6 → 2020 ↔ BE 2013 = 38 → 44; 2021 ↔ BE 2014 = 38 → 44.\nDania (6 lat): PL 2018 ↔ DK 2012 = 36, Δ = 7 → 2020 ↔ DK 2014 = 39 → 46; 2021 ↔ DK 2015 = 38 → 45.\nŚrednia ważona ($0{,}91$, $0{,}95$): 2020 = 45,02, 2021 = 44,51.\n*(Akceptowane też: tylko Dania – 46 i 45, albo wariant ilorazowy – 46,58 i 45,39.)*",
+   "note": "Brak klucza – wynik zależy od wariantu metody; zapytaj prowadzącego."
+  },
+  {
+   "id": "v-anal",
+   "lecture": "uzup-analogie",
+   "topic": "Analogie przestrzenno-czasowe",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Liczba smartfonów na 100 mieszkańców w kraju A w 2024 r. wynosiła 25. Przebieg w kraju A w latach 2014–2024 najsilniej koreluje ($r = 0{,}92$) z krajem B w latach 2010–2020. W kraju B: 2020 – 20, 2021 – 22, 2022 – 23, 2023 – 25. Prognoza dla kraju A na 2026 r. (wariant różnicowy)?",
+   "answers": [
+    {
+     "label": "A, 2026",
+     "value": 28.0
+    }
+   ],
+   "explanation": "Przesunięcie 4 lata: A 2024 ↔ B 2020 = 20, Δ = 25 − 20 = 5. A 2026 ↔ B 2022 = 23 → 23 + 5 = 28.",
+   "points": 1
+  },
+  {
+   "id": "v-anal-teoria",
+   "lecture": "uzup-analogie",
+   "topic": "Analogie – teoria",
+   "type": "multi",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Wskaż prawdziwe zdania o metodzie analogii przestrzenno-czasowych.",
+   "options": [
+    "Wykorzystuje obiekt „wiodący”, w którym zjawisko rozwijało się wcześniej",
+    "Przesunięcie czasowe dobiera się tak, by korelacja przebiegów była największa",
+    "Obiekty o niskiej korelacji (np. 0,3) warto uwzględnić z dużą wagą",
+    "Prognozy cząstkowe z kilku obiektów można połączyć średnią ważoną korelacjami"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "Analogię opieramy na obiektach o wysokim podobieństwie przebiegów; słabe analogie odrzucamy.",
+   "points": 1
+  },
+  {
+   "id": "e-stac-procesy",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "Stacjonarność procesów",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "text": "Który z poniższych procesów jest procesem stacjonarnym?",
+   "options": [
+    "Błądzenie losowe z dryfem $y_t = 6 + y_{t-1} + u_t$",
+    "Proces autoregresyjny $y_t = 2 - 0{,}8y_{t-1} + u_t$",
+    "Proces o stacjonarnym trendzie $y_t = 6 + 2t + u_t$",
+    "Proces średniej ruchomej $y_t = 0{,}6u_{t-1} + u_t$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "explanation": "AR(1) z $|\\phi| = 0{,}8 < 1$ – stacjonarny. MA(q) – zawsze stacjonarny. Błądzenie losowe ma pierwiastek jednostkowy. Trend deterministyczny → średnia zależy od $t$.",
+   "points": 1
+  },
+  {
+   "id": "e-stac-ma",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "MA(q) – własności",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "text": "W modelu MA(q) (modelu średniej ruchomej z klasy modeli ARMA):",
+   "options": [
+    "Funkcja autokorelacji maleje wykładniczo lub jest zanikającą sinusoidą",
+    "Funkcja autokorelacji cząstkowej urywa się po odstępie równym rzędowi procesu",
+    "Prognoza na wiele okresów dąży do średniej po liczbie okresów równej rzędowi procesu",
+    "Obserwuje się stałą w czasie wariancję i wartość średnią"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "explanation": "W MA(q) **ACF urywa się po q**, a PACF wygasa – opcje a i b opisują AR(p). Prognoza dla $h > q$ = średnia procesu. MA(q) zawsze stacjonarny.",
+   "points": 1
+  },
+  {
+   "id": "e-stac-adf",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "Test ADF",
+   "type": "multi",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "text": "Raport testu ADF (EViews). D(ZMIENNA) – przyrost zmiennej, ZMIENNA(−i) – zmienna opóźniona o i okresów.\n\n**Augmented Dickey-Fuller Unit Root Test on ZMIENNA5**\n\n| Poziom | Critical Value |\n|---|---|\n| 1% | -3,4986 |\n| 5% | -2,8912 |\n| 10% | -2,5824 |\n\n*MacKinnon critical values for rejection of hypothesis of a unit root.* Dependent Variable: D(ZMIENNA5), Included observations: 97\n\n| Variable | Coefficient | Std. Error | t-Statistic | Prob. |\n|---|---|---|---|---|\n| ZMIENNA5(-1) | -0,159714 | 0,062524 | -2,554436 | 0,0123 |\n| D(ZMIENNA5(-1)) | -0,231293 | 0,106439 | -2,173013 | 0,0323 |\n| D(ZMIENNA5(-2)) | 0,138941 | 0,101902 | 1,363487 | 0,1760 |\n| C | 16,04486 | 6,274199 | 2,557276 | 0,0122 |",
+   "options": [
+    "Zmienna5 jest stacjonarna na 1% poziomie istotności",
+    "Zmienna5 jest stacjonarna na 10% poziomie istotności",
+    "Przyjmując 5% poziom istotności, przyjęto zbyt dużo zmiennych opóźnionych",
+    "W procesie generującym Zmienna5 jest przynajmniej jeden pierwiastek jednostkowy"
+   ],
+   "correct": [
+    3
+   ],
+   "explanation": "$\\tau = -2{,}554$ (t-Statistic przy ZMIENNA5(-1)) porównujemy z wartościami MacKinnona: $-2{,}554 > -2{,}582$ (10%) → nawet na 10% **nie odrzucamy** $H_0$ o pierwiastku jednostkowym. Kolumna Prob. (0,0123) jest tu myląca – w ADF jej nie używamy!",
+   "points": 1
+  },
+  {
+   "id": "e-stac-boxpierce",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "Test Boxa-Pierce'a",
+   "type": "single",
+   "source": {
+    "type": "exam",
+    "label": "Kol. 2 2019/20"
+   },
+   "text": "Stosując test autokorelacji dla statystyki Q Box-Pierce weryfikowano, czy na podstawie poniższych wyników uzyskanych dla próby 275 obserwacji można powiedzieć, że szereg mógł pochodzić z procesu białego szumu.\n\n| Lag | (kol. 2) | $Q(m)\\sim\\chi^2_m$ |\n|---|---|---|\n| 2 | 0,095 | 5,02 |\n| 3 | 0,004 | 9,35 |\n| 4 | 0,001 | 7,38 |",
+   "options": [
+    "To nie jest proces białego szumu, ponieważ statystyka Q jest powyżej wartości krytycznej",
+    "To nie jest proces białego szumu, ponieważ statystyka Q jest poniżej wartości krytycznej",
+    "To jest proces białego szumu, ponieważ statystyka Q jest poniżej wartości krytycznej"
+   ],
+   "correct": [
+    2
+   ],
+   "keepOrder": true,
+   "explanation": "$H_0$: biały szum. $Q = T\\sum r_k^2 \\sim \\chi^2_m$. $Q < \\chi^2_{kr}$ → brak podstaw do odrzucenia $H_0$ → **biały szum**. Opcja b jest wewnętrznie sprzeczna (niskie Q nie daje podstaw do odrzucenia $H_0$).",
+   "note": "Odpowiedź wg notatek studentki (C) – nagłówki tabeli na zrzucie były nieczytelne, więc wynik nie jest w 100% pewny.",
+   "points": 1
+  },
+  {
+   "id": "v-stac-adf",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "Test ADF",
+   "type": "single",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "W teście ADF statystyka $\\tau = -3{,}62$. Wartości krytyczne MacKinnona: 1%: $-3{,}50$; 5%: $-2{,}89$; 10%: $-2{,}58$. Prob. przy zmiennej opóźnionej = 0,0005. Wniosek:",
+   "options": [
+    "Szereg stacjonarny nawet na poziomie 1%",
+    "Szereg niestacjonarny, bo Prob. < 0,05",
+    "Szereg stacjonarny tylko na poziomie 10%",
+    "Nie da się stwierdzić bez p-value MacKinnona"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "$-3{,}62 < -3{,}50$ → odrzucamy $H_0$ (pierwiastek jednostkowy) na 1% → stacjonarny.",
+   "points": 1
+  },
+  {
+   "id": "v-stac-acf",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "AR vs MA",
+   "type": "single",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Funkcja ACF szeregu wygasa wykładniczo, a PACF urywa się po 2. opóźnieniu. Jaki to proces?",
+   "options": [
+    "AR(2)",
+    "MA(2)",
+    "ARMA(2,2)",
+    "biały szum"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "AR(p): PACF urywa się po p, ACF wygasa. MA(q): odwrotnie.",
+   "points": 1
+  },
+  {
+   "id": "v-stac-bp",
+   "lecture": "uzup-stacjonarnosc",
+   "topic": "Test Boxa-Pierce'a",
+   "type": "numeric",
+   "source": {
+    "type": "variant",
+    "label": "wariant"
+   },
+   "text": "Dla $T = 100$ obserwacji reszt modelu autokorelacje wynoszą: $r_1 = 0{,}25$, $r_2 = 0{,}10$, $r_3 = -0{,}05$. Policz statystykę Boxa-Pierce’a $Q(3)$. Czy reszty są białym szumem przy $\\chi^2_{0,05;3} = 7{,}815$?",
+   "answers": [
+    {
+     "label": "$Q(3)$",
+     "value": 7.5
+    }
+   ],
+   "explanation": "$Q = 100\\cdot(0{,}0625 + 0{,}01 + 0{,}0025) = 7{,}5 < 7{,}815$ → brak podstaw do odrzucenia $H_0$ → reszty mogą być białym szumem (na granicy!).",
+   "points": 1
+  }
+ ]
+}

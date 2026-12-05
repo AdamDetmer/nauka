@@ -1,0 +1,9 @@
+{
+  "subjects": [
+    { "id": "prognozowanie", "title": "Prognozowanie i symulacje", "emoji": "📈",
+      "description": "dr P. Garsztka – błędy prognoz, metody naiwne, wygładzanie wykładnicze, regresja, sezonowość, logit/probit, tobit.",
+      "available": true },
+    { "id": "kolejny", "title": "Kolejny przedmiot", "emoji": "📘",
+      "description": "Tu pojawią się kolejne przedmioty – ten sam model: notatki + testy.", "available": false }
+  ]
+}

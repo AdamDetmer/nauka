@@ -1,0 +1,24 @@
+{
+  "id": "prognozowanie",
+  "title": "Prognozowanie i symulacje",
+  "emoji": "📈",
+  "description": "dr Przemysław Garsztka, UEP – notatki z wykładów + zadania z kolokwiów 2019/20 i 2021/22.",
+  "examInfo": "<b>Forma zaliczenia:</b> quiz na Moodle – dokończenie obliczeń (często w Excelu, wynik z dokładnością do 3 miejsc), interpretacja raportów Excela, pytania wielokrotnego wyboru z punktacją częściową. Zaliczenie od 50%, 5,0 od 90%.",
+  "notesFiles": ["notes.md", "uzupelnienia.md"],
+  "focusFile": "fokus.md",
+  "sections": [
+    { "id": "wstep", "short": "Wstęp", "kind": "intro", "blurb": "Statystyka, testy, MNK, logarytmy – podstawy do reszty." },
+    { "id": "wyklad-01", "short": "W1 · Błędy ex post", "kind": "lecture", "examWeight": 2, "blurb": "Prognoza vs symulacja, RMSE, MAPE, Theil, test DM." },
+    { "id": "wyklad-02", "short": "W2 · Metody naiwne", "kind": "lecture", "examWeight": 1, "blurb": "Status quo, tendencja, średnie ruchome." },
+    { "id": "wyklad-03", "short": "W3 · Wygładzanie wykładnicze", "kind": "lecture", "examWeight": 3, "blurb": "Brown, Holt, Winters – rekurencje i wartości początkowe." },
+    { "id": "wyklad-04", "short": "W4 · Regresja, ex ante, nieliniowe", "kind": "lecture", "examWeight": 3, "blurb": "MNK, raporty Excela, błąd ex ante, modele potęgowe i wykładnicze." },
+    { "id": "wyklad-05", "short": "W5 · Sezonowość", "kind": "lecture", "examWeight": 2, "blurb": "Wskaźniki sezonowości, zmienne 0-1, harmoniki." },
+    { "id": "wyklad-06", "short": "W6 · Logit / probit", "kind": "lecture", "examWeight": 1, "blurb": "LPM, probit, logit – interpretacja." },
+    { "id": "wyklad-06b", "short": "W6b · Tobit", "kind": "lecture", "examWeight": 1, "blurb": "Zmienne ocenzurowane." },
+    { "id": "uzup-segmentowe", "short": "+ Trend segmentowy", "kind": "lecture", "examWeight": 2, "blurb": "Uzupełnienie z kolokwiów: CROSS, test Chowa, ex ante." },
+    { "id": "uzup-analogie", "short": "+ Analogie", "kind": "lecture", "examWeight": 1, "blurb": "Uzupełnienie z kolokwiów: analogie przestrzenno-czasowe." },
+    { "id": "uzup-stacjonarnosc", "short": "+ Stacjonarność, ADF", "kind": "lecture", "examWeight": 1, "blurb": "Uzupełnienie z kolokwiów: AR/MA, ADF, Box-Pierce." },
+    { "id": "slowniczek", "short": "Słowniczek", "kind": "ref" },
+    { "id": "wzory-zbiorczo", "short": "Wszystkie wzory", "kind": "ref" }
+  ]
+}
