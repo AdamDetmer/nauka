@@ -14,11 +14,19 @@ function parseNum(s) {
   return s === '' ? NaN : Number(s);
 }
 
+// Odpowiedź liczbowa jest zaliczana, jeśli zgadza się z wynikiem do 2 cyfr znaczących
+// (np. 0,098883 → wystarczy 0,099; 14,05474 → wystarczy 14; 446,63 → wystarczy 450).
+const SIG_DIGITS = 2;
+function sigTol(x) {
+  if (!x) return 0.0015;
+  const unit = Math.pow(10, Math.floor(Math.log10(Math.abs(x))) - (SIG_DIGITS - 1));
+  return unit / 2 * 1.0001; // pół jednostki ostatniej cyfry znaczącej (+ zapas na błąd zaokrągleń)
+}
+
 function numOk(a, raw) {
   const v = parseNum(raw);
   if (isNaN(v)) return false;
-  const tol = a.tol ?? Math.max(Math.abs(a.value) * 0.002, 0.0015);
-  return [a.value, ...(a.alts || [])].some(x => Math.abs(v - x) <= Math.max(tol, a.tol ?? Math.abs(x) * 0.002));
+  return [a.value, ...(a.alts || [])].some(x => Math.abs(v - x) <= Math.max(a.tol ?? 0, sigTol(x)));
 }
 
 export function scoreQuestion(q, resp) {
@@ -162,7 +170,7 @@ export function renderQuizRun(ctx, subj) {
         <input class="input" data-i="${i}" inputmode="decimal" value="${esc(v)}" ${checked ? 'disabled' : ''} placeholder="np. 12,345">
         ${a.unit ? `<em>${esc(a.unit)}</em>` : ''}
         ${checked ? `<span class="sol">✔ ${fmt(a.value)}${a.alts ? ` <small>(też: ${a.alts.map(fmt).join('; ')})</small>` : ''}</span>` : ''}</label>`;
-    }).join('')}</div>`;
+    }).join('')}<p class="muted num-hint">Wynik sprawdzany do 2 cyfr znaczących.</p></div>`;
   } else {
     const order = s.order[q.id];
     body = `<div class="options">${order.map((oi, k) => {
