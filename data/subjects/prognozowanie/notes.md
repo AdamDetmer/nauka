@@ -887,7 +887,26 @@ Wykład omawia **procedury proste** (cz. 1) – najprostsze metody prognozowania
 - **Przykład z życia:** wynagrodzenia rosną zwykle w tempie procentowym (względnym), a np. liczba zainstalowanych przez gminę latarni – raczej o stałą liczbę rocznie (bezwzględnie).
 
 #### Rozszerzający się stożek prognoz
-- **Opis wykresu ze slajdu:** na osi poziomej – kolejne okresy (1–3 to dane: 220,1; 252,1; 265,4 tys. zł, okresy 4–8 to prognozy), na osi pionowej – koszty operacyjne (0–450 tys. zł). Z ostatniej obserwacji wychodzą trzy linie prognoz:
+- **Wykres ze slajdu:** okresy 1–3 to dane (220,1; 252,1; 265,4 tys. zł), okresy 4–8 to prognozy. Z ostatniej obserwacji wychodzą trzy linie prognoz:
+
+```chart
+{
+  "title": "Koszty operacyjne – trzy warianty prognozy",
+  "x": { "label": "okres", "values": [1, 2, 3, 4, 5, 6, 7, 8] },
+  "y": { "label": "tys. zł", "min": 0, "max": 450, "step": 50 },
+  "split": { "after": 3, "left": "dane", "right": "prognozy" },
+  "series": [
+    { "name": "dane", "color": "text", "values": [220.1, 252.1, 265.4, null, null, null, null, null] },
+    { "name": "ostatni przyrost bezwzględny (+13,3)", "color": "orange", "dash": true,
+      "values": [null, null, 265.4, 278.7, 292.0, 305.3, 318.6, 331.9] },
+    { "name": "przeciętny przyrost bezwzględny (+22,65)", "color": "gray", "dash": true,
+      "values": [null, null, 265.4, 288.05, 310.7, 333.35, 356.0, 378.65] },
+    { "name": "przeciętne tempo względne (+9,8%)", "color": "yellow", "dash": true,
+      "values": [null, null, 265.4, 291.43, 320.02, 351.42, 385.89, 423.74] }
+  ]
+}
+```
+
   - dolna (pomarańczowa) – ostatni przyrost bezwzględny (+13,3 na okres), od 278,7 do 331,9,
   - środkowa (szara) – przeciętny przyrost bezwzględny (+22,65), od 288,05 do 378,65,
   - górna (żółta) – przeciętne tempo względne (+9,8%), od 291,4 do 423,7 (zakrzywia się ku górze).

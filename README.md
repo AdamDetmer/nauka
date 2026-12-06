@@ -37,6 +37,33 @@ app/
 2. Utwórz `data/subjects/<id>/` z `subject.json`, `notes.md`, `questions.json` (wzór: `prognozowanie`).
 3. Pytania: typ `single` / `multi` (opcje + indeksy `correct`) albo `numeric` (`answers: [{label, value, tol?, alts?}]`).
 
+## Wykresy i tabele w notatkach (bez obrazków)
+
+**Tabele** – zwykła tabela markdown (`| a | b |`); dostają przycisk „Kopiuj do Excela”.
+
+**Wykresy** – blok ` ```chart ` z JSON-em, rysowany jako SVG przez `assets/js/charts.js` (działa w trybie ciemnym):
+
+````markdown
+```chart
+{
+  "title": "Koszty operacyjne",
+  "type": "line",
+  "x": { "label": "okres", "values": [1, 2, 3, 4, 5] },
+  "y": { "label": "tys. zł", "min": 0, "max": 450 },
+  "split": { "after": 3, "left": "dane", "right": "prognozy" },
+  "series": [
+    { "name": "dane", "color": "text", "values": [220.1, 252.1, 265.4, null, null] },
+    { "name": "prognoza", "color": "orange", "dash": true, "values": [null, null, 265.4, 278.7, 292.0] }
+  ]
+}
+```
+````
+
+- `type`: `line` (domyślnie) lub `bar`; `y.min`/`y.max`/`y.step` są opcjonalne.
+- `values` odpowiadają kolejnym `x.values`; `null` = brak punktu.
+- Seria: `color` (`blue`, `orange`, `gray`, `yellow`, `green`, `red`, `purple`, `teal`, `text` lub `#hex`), `dash: true` – linia przerywana, `labels: true` – liczby nad punktami.
+- Błąd w JSON-ie pokazuje czerwoną ramkę z opisem zamiast wykresu.
+
 ## Pytania – Prognozowanie
 
 ```powershell

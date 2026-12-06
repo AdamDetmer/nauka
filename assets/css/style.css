@@ -198,3 +198,22 @@ h1, h2, h3 { line-height: 1.25; }
 .sync.syncing { animation: spin 1s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .login.busy { opacity: .6; pointer-events: none; }
+
+/* Wykresy z bloków ```chart */
+.chart { margin: 16px 0; padding: 10px 12px 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); max-width: 720px; }
+.chart svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.chart .ch-grid { stroke: var(--line); stroke-width: 1; }
+.chart .ch-axis { stroke: var(--muted); stroke-width: 1; }
+.chart .ch-split { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart .ch-band { fill: var(--primary-2); opacity: .55; }
+.chart .ch-tick { fill: var(--muted); font-size: 12px; }
+.chart .ch-label { fill: var(--muted); font-size: 12px; }
+.chart .ch-note { fill: var(--muted); font-size: 12px; font-style: italic; }
+.chart .ch-title { fill: var(--text); font-size: 14px; font-weight: 600; }
+.chart .ch-val { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.chart .ch-pt { stroke: var(--card); stroke-width: 1.5; }
+.chart .ch-pt:hover { r: 6; }
+.ch-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); padding: 4px 4px 2px; }
+.ch-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.ch-legend i.dash { background-image: linear-gradient(90deg, transparent 50%, var(--card) 50%) !important; background-size: 8px 3px; }
+.chart-error { color: var(--bad); background: var(--bad-bg); padding: 8px 12px; border-radius: 8px; }

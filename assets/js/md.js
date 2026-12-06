@@ -1,10 +1,17 @@
 // Markdown + LaTeX ($...$, $$...$$) → HTML.
 // Matematykę wycinamy przed markdownem (żeby _ * | \ nie były psute) i wstawiamy z powrotem jako KaTeX.
 
+import { renderChart } from './charts.js';
+
 const PH = (i) => `⟦M${i}⟧`;
 
 export function renderMarkdown(src, { inline = false } = {}) {
   if (!src) return '';
+  // ```chart … ``` → SVG (wycinamy przed matematyką i markdownem)
+  const charts = [];
+  src = src.replace(/^```chart[^\n]*\n([\s\S]*?)^```[ \t\r]*$/gm, (_, body) => {
+    charts.push(renderChart(body)); return `\n\n⟦C${charts.length - 1}⟧\n\n`;
+  });
   const maths = [];
   // $$ ... $$ (również wieloliniowe)
   src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => { maths.push({ t, d: true }); return PH(maths.length - 1); });
@@ -18,6 +25,7 @@ export function renderMarkdown(src, { inline = false } = {}) {
     try { return katex.renderToString(m.t, { displayMode: m.d, throwOnError: false, strict: 'ignore' }); }
     catch { return `<code>${m.t}</code>`; }
   });
+  html = html.replace(/(?:<p>)?⟦C(\d+)⟧(?:<\/p>)?/g, (_, i) => charts[+i]);
   return html;
 }
 
